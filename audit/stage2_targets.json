@@ -1,0 +1,302 @@
+[
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Rinlapat's house",
+    "lat": 13.9631489,
+    "lng": 100.2327571,
+    "dist_m": 47277.1,
+    "url": "https://maps.app.goo.gl/AQXUXaLatpSJQAoq7",
+    "address": "บ้านรินทร์ลภัส ซ. ชลมาร์คพิจารณ์ 8 Lat Sawai, Lam Luk Ka District, Pathum Thani 12150 タイ",
+    "id": "uUAo4rwL7v5kfBp1dGu3"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Baan saran lom",
+    "lat": 12.6437105,
+    "lng": 101.3437052,
+    "dist_m": 32493.5,
+    "url": "https://maps.app.goo.gl/ohBB8aHyGqgph5HX6",
+    "address": "",
+    "id": "6phOyQ2tDxQ5Hobe5dXx"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "99 House Studio",
+    "lat": 13.82,
+    "lng": 100.89,
+    "dist_m": 19236.2,
+    "url": "https://maps.app.goo.gl/oecr7KbYiFSKoNB47",
+    "address": "Soi Ram Intra 117, Min Buri, Bangkok",
+    "id": "LOC001"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "COK Cream of The Koff",
+    "lat": 14.02,
+    "lng": 100.605,
+    "dist_m": 6360.5,
+    "url": "https://maps.app.goo.gl/Ywp8ucXi91ZbYNB4A",
+    "address": "Thanon Ek Thaksin, Lak Hok, Pathum Thani",
+    "id": "LOC016"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Ternajachob Cozy Cafe",
+    "lat": 13.724,
+    "lng": 100.671,
+    "dist_m": 2924.5,
+    "url": "https://maps.app.goo.gl/kmGFyTKWVF9nBWvC9",
+    "address": "24/6 Chaloem Phrakiat Ratchakan Thi 9, Prawet",
+    "id": "LOC026"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Wawa House",
+    "lat": 13.842,
+    "lng": 100.381,
+    "dist_m": 2410.8,
+    "url": "https://maps.app.goo.gl/Vk49u8vVE8giRDk56",
+    "address": "63/21 Moo 15, Bang Yai, Nonthaburi",
+    "id": "LOC007"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Baan Suan Sathorn Craft & Cafe",
+    "lat": 13.711984,
+    "lng": 100.5586863,
+    "dist_m": 1128.6,
+    "url": "https://maps.app.goo.gl/ujHXYeTrfuHf4PC19",
+    "address": "60 Chuea Phloeng 2 Alley, Thung Maha Mek, Sathon, Bangkok 10120",
+    "id": "uIzcWxPOPLNExzNnOhks"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Hario Cafe",
+    "lat": 13.73,
+    "lng": 100.574,
+    "dist_m": 1086.0,
+    "url": "https://maps.app.goo.gl/F95wb2axwPGnZ2xX9",
+    "address": "29 Sukhumvit 33 Alley, Khlong Tan Nuea, Bangkok",
+    "id": "LOC030"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Tuengnua.Tuengtua",
+    "lat": 13.711984,
+    "lng": 100.5586863,
+    "dist_m": 1076.7,
+    "url": "https://maps.app.goo.gl/HRXLVhCVVarqDhpj6",
+    "address": "",
+    "id": "ATlX1UV1qQSx8fQnn1a5"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Hotel Wizpark Ratchada",
+    "lat": 13.763,
+    "lng": 100.562,
+    "dist_m": 733.4,
+    "url": "https://maps.app.goo.gl/w4XJwWcx3Nw5sJxY6",
+    "address": "598 Din Daeng Rd, Din Daeng, Bangkok",
+    "id": "LOC033"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Aunt Tue's Fried Meat",
+    "lat": 13.8032757,
+    "lng": 100.5709123,
+    "dist_m": 652.7,
+    "url": "https://maps.app.goo.gl/63tgTGzK8dje1A6n9",
+    "address": "79, 1 S. Vibhavadi Rangsit 16, Ratchadaphisek, Din Daeng, Bangkok 10400",
+    "id": "Hee6pekAWRuNs1RxQqus"
+  },
+  {
+    "reason": "❌ 大きくずれ",
+    "name": "Channel 3",
+    "lat": 13.722,
+    "lng": 100.575,
+    "dist_m": 562.9,
+    "url": "https://maps.app.goo.gl/YJhFFHAQxanvpdhJ9",
+    "address": "Khlong Tan, Khlong Toei, Bangkok",
+    "id": "LOC029"
+  },
+  {
+    "reason": "⚠ ずれ",
+    "name": "D-Sports Stadium",
+    "lat": 13.727,
+    "lng": 100.587,
+    "dist_m": 454.2,
+    "url": "https://maps.app.goo.gl/VHww6dgwvEqZWEyZ8",
+    "address": "107 Soi Sukhumvit 63, Khlong Tan Nuea, Bangkok",
+    "id": "LOC032"
+  },
+  {
+    "reason": "⚠ ずれ",
+    "name": "SOSO COFFEE (ECO PARK)",
+    "lat": 13.7282851,
+    "lng": 100.6207893,
+    "dist_m": 278.1,
+    "url": "https://maps.app.goo.gl/Typy53GUB9KfGmmX9",
+    "address": "",
+    "id": "ZmqcymPPLiXznunAfBGg"
+  },
+  {
+    "reason": "⚠ ずれ",
+    "name": "Zen Onsen",
+    "lat": 13.8295541,
+    "lng": 100.5672803,
+    "dist_m": 278.0,
+    "url": "https://maps.app.goo.gl/D6yEGiq4PCWoCYJu7",
+    "address": "",
+    "id": "ZV1sJIlkOkov3QTDER3I"
+  },
+  {
+    "reason": "⚠ ずれ",
+    "name": "The Secret Mookrata Sukhumvit 22",
+    "lat": 13.726057,
+    "lng": 100.567914,
+    "dist_m": 230.4,
+    "url": "https://maps.app.goo.gl/1u9VdrwJmc2y6ydo8",
+    "address": "Near Silom Massage, Sukhumvit Alley 22, Khwaeng Khlong Tan, Khlong Toei, Bangkok 10110 Thai",
+    "id": "WoRRSZYp1w1MpDPyLKMR"
+  },
+  {
+    "reason": "⚠ ずれ",
+    "name": "Central VIllage",
+    "lat": 13.6387561,
+    "lng": 100.7431735,
+    "dist_m": 122.6,
+    "url": "https://maps.app.goo.gl/RGse44eadM7d7ULPA",
+    "address": "98 Suvarnabhumi 3 Rd, Bang Phli, Samut Prakan",
+    "id": "LOC002"
+  },
+  {
+    "reason": "📍 座標なし",
+    "name": "Sea Of Love, Pattaya ซีออฟเลิฟ",
+    "lat": 0,
+    "lng": 0,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/u8eE6ELpCWhWVVnM6?g_st=ic",
+    "address": "",
+    "id": "N8YZHFRNtxVBQUIl8UJ7"
+  },
+  {
+    "reason": "📍 座標なし",
+    "name": "Yoppa yogurt",
+    "lat": 0,
+    "lng": 0,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/WroizK3zaygttKo8A?g_st=ic",
+    "address": "",
+    "id": "xJVAh2uDmt4PdrHHmEyA"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "Onyasai (Ginza)",
+    "lat": 35.669924,
+    "lng": 139.764921,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/JdpHyEhpSxs4R55w8?g_st=ic",
+    "address": "Diamond Building B2F, 5-9-12 Ginza, Chuo-ku, Tokyo 104-0061",
+    "id": "0BV81r94Z8IM4j8opvAK"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "Kyoto shi cafe",
+    "lat": 13.9493847,
+    "lng": 100.4758032,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/WxgpgTE9ceaJS9hH7?g_st=ic",
+    "address": "55, 144 หมู่ที่ 2 ถนน หอการค้า, Khlong Khoi, Pak Kret District, Nonthaburi 11120",
+    "id": "9GKMZeIDHxToyiPyM0LQ"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "Uranus2324 Bus stop",
+    "lat": 8.8537886,
+    "lng": 98.3421813,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/58bGWkBXnTeay5PN9",
+    "address": "Thanon Rat Bumrung、Tambon Bang Nai Si, Amphoe Takua Pa, Chang Wat Phang-nga 82110 Thai",
+    "id": "AYIImYfNU78A4ZKLY8vZ"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "Saengchai Phochan",
+    "lat": 13.726505,
+    "lng": 100.574926,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/UQyydHSHLpVavvH96?g_st=ic",
+    "address": "",
+    "id": "DGFBF5cJeGTrXwhS9F5p"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "Samchuk Market",
+    "lat": 14.7554597,
+    "lng": 100.0947608,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/dTnw4R3axbsU7Teu5?g_st=ic",
+    "address": "ซอย เทศบาลซอย 9 Tambon Sam Chuk, Sam Chuk District, Suphan Buri 72130",
+    "id": "E3gW1SNfl6QOkuwWrO63"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "vela villa",
+    "lat": 12.967533,
+    "lng": 100.041097,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/XG8YW1odBkGKGMJA8?g_st=ic",
+    "address": "40 9 Nong Khanan, Mueang Phetchaburi District, Phetchaburi 76000",
+    "id": "EN5KZkiuXedkEEwumYSM"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "Soul Salt Paint Bar",
+    "lat": 13.745,
+    "lng": 100.532,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/xxx",
+    "address": "Bangkok",
+    "id": "LOC022"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "Hourinji 法輪寺",
+    "lat": 35.7073104,
+    "lng": 139.7188972,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/Z5gTvQB244ntsdjCA",
+    "address": "1-1-15 Nishiwaseda, Shinjuku-ku, Tokyo 169-0051",
+    "id": "XYZTtHQM6ADgEemllAcL"
+  },
+  {
+    "reason": "🔗 リンク切れ/要確認",
+    "name": "The Quarter Ramkhamhaeng by UHG",
+    "lat": 13.7533157,
+    "lng": 100.6110562,
+    "dist_m": null,
+    "url": "https://maps.app.goo.gl/b1A5eSfDmYYCkJiZ8",
+    "address": "",
+    "id": "ySmy93jYoUz69OMnKsUi"
+  },
+  {
+    "reason": "✅ OK",
+    "name": "ALAND TOKYO",
+    "lat": 35.6608129,
+    "lng": 139.6998726,
+    "dist_m": 0.0,
+    "url": "https://maps.app.goo.gl/Y6bJxeD1vamvAjot6",
+    "address": "〒150-0042 東京都渋谷区宇田川町２０−１１ 1F.2F TOKYO",
+    "id": "S6rEaoXkwN5NRWhMVp9k"
+  },
+  {
+    "reason": "✅ OK",
+    "name": "AT ISAN",
+    "lat": 13.7322489,
+    "lng": 100.5682207,
+    "dist_m": 0.0,
+    "url": "https://maps.app.goo.gl/Nn9c1B5NKvA3mn7N7",
+    "address": "593/21 Soi Sukhumvit 33/1, Khlong Tan Nuea, Watthana, Bangkok 10110 Thai",
+    "id": "XQVtl5RGQ1FsJwtsTsuL"
+  }
+]

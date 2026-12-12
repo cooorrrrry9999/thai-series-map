@@ -1,0 +1,442 @@
+総件数: 392
+[  1/392] ✅: Shouchi Kitashinchi (0m)
+[  2/392] 🔗 座標抽出不可: Onyasai (Ginza)
+    → https://www.google.com/maps?q=%E3%80%92104-0061+%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%
+[  3/392] ✅: Thai Paiboon Lumber Limited Partnership (0m)
+[  4/392] ✅: Lee's Noodles, Thonglor　バミー コンセリー (0m)
+[  5/392] ✅: Jidoritei shichifukuzin (0m)
+[  6/392] ✅: Bayside Aquarium (0m)
+[  7/392] ✅: FRIEND FRIEND (0m)
+[  8/392] ✅: BAD POUTINE (0m)
+[  9/392] ✅: Baan 168 Ram Inthra 117 (0m)
+[ 10/392] ✅: Center Point Massage & Spa (Sukhumvit 24 Branch) (0m)
+[ 11/392] ✅: Assumption College English Program, Rama II Campus (0m)
+[ 12/392] ✅: Ogasawara Count Residence　小笠原伯爵邸 (0m)
+[ 13/392] ✅: Dragon town (0m)
+[ 14/392] ✅: Yellow lane cafe (0m)
+[ 15/392] ✅: Daimaru Bessou 大丸別荘 (0m)
+[ 16/392] ✅: FamilyMart Kokura Kajimachi 2-chome Store (0m)
+[ 17/392] ✅: Museum of Contemporary Art1(MOCA) (0m)
+[ 18/392] ✅: Cocoon bkk (0m)
+[ 19/392] ✅: 蛍観橋　Hotarukan Bridge (0m)
+[ 20/392] ✅: Rhapsodia Park Khao Yai (0m)
+[ 21/392] ✅: Taling Pling Restaurant@Siam Paragon (0m)
+[ 22/392] ✅: MOVIO TOWN (0m)
+[ 23/392] ✅: Central Westgate (0m)
+[ 24/392] ✅: BELOW NOAH Ekkamai (0m)
+[ 25/392] ✅: Agalico (0m)
+[ 26/392] ✅: Great Shanghai (0m)
+[ 27/392] ✅: After You Dessert Cafe' Iconsiam (0m)
+[ 28/392] ✅: Maison Hotel Bangkok Sukhumvit 2 (0m)
+[ 29/392] ✅: Rayong Marriott Resort (0m)
+[ 30/392] ✅: Terra Thonglor (0m)
+[ 31/392] ✅: Acts studio Thailand (0m)
+[ 32/392] ✅: North East (0m)
+[ 33/392] ✅: Taladnoi on ground (0m)
+[ 34/392] ✅: Kurume Station (0m)
+[ 35/392] ✅: Ace of Hua hin resort (0m)
+[ 36/392] ✅: Giant by shu @Ping Marche Park Udomsuk (0m)
+[ 37/392] ✅: Sarinthip Thai Khanom Beuang Talat Phlu (0m)
+[ 38/392] ✅: Sweet Pista Bangkok (0m)
+[ 39/392] ✅: Oh my godmother (0m)
+[ 40/392] ❌ 大きくずれ: Baan saran lom (32493m)
+[ 41/392] ✅: Kitakyushu Municipal Kokura Castle Garden (0m)
+[ 42/392] ✅: SYNHUB Digi-Tech Community (0m)
+[ 43/392] ✅: Tenso Shrine 天祖神社 (0m)
+[ 44/392] ✅: Happy gym beyond (0m)
+[ 45/392] ✅: AUBE (0m)
+[ 46/392] ✅: Veligandu Maldives Resort Island (0m)
+[ 47/392] ✅: SALONE (0m)
+[ 48/392] ✅: Wat Phra That Doi Suthep Ratchaworawihan (0m)
+[ 49/392] ✅: Khao Sam Muk Viewpoint (0m)
+[ 50/392] ✅: Ochozan Katsuoji Temple 応頂山 勝尾寺 (0m)
+[ 51/392] ✅: Wat Sri Suphan (Silver Ubosot) (0m)
+[ 52/392] ✅: 宿屋昭 Sho villa (0m)
+[ 53/392] 🔗 座標抽出不可: Kyoto shi cafe
+    → https://www.google.com/maps?q=55,+Kyoto+shi+cafe+144+%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B8%97%E
+[ 54/392] ✅: Siam Amazing Park (0m)
+[ 55/392] ✅: S-Spine and Joint Hospital (0m)
+[ 56/392] ❌ 大きくずれ: Tuengnua.Tuengtua (1077m)
+[ 57/392] 🔗 座標抽出不可: Uranus2324 Bus stop
+    → https://www.google.co.jp/maps/search/8.857433,+98.342330?entry=tts&g_ep=EgoyMDI2MDYxNi4wIPu8ASoASAFQ
+[ 58/392] ✅: In & Out Landscape (0m)
+[ 59/392] ✅: Pad Thai Narok Taek (0m)
+[ 60/392] ✅: Uokuni (0m)
+[ 61/392] ✅: Koko Japanese Restaurant (0m)
+[ 62/392] ✅: Lumière Hakozaki Store ルミエール 箱崎店 (0m)
+[ 63/392] ✅: Grandpa's Basil (0m)
+[ 64/392] ✅: Kopitiam by Wilai (0m)
+[ 65/392] ✅: The Bazaar Hotel Bangkok (0m)
+[ 66/392] ✅: Golden Mount (0m)
+[ 67/392] ✅: MASONO / wabi (0m)
+[ 68/392] ✅: Brassiere Cozy Beach (0m)
+[ 69/392] ✅: Symphony of the Sea (0m)
+[ 70/392] 🔗 座標抽出不可: Saengchai Phochan
+    → https://www.google.com/maps?q=Saengchai+Phochana,+762/5%E2%80%937+Sukhumvit+Rd,+Khlong+Tan,+Khlong+T
+[ 71/392] ✅: Starbucks Langsuan (0m)
+[ 72/392] ✅: Galaxy Enterprise Gaming Thailand (0m)
+[ 73/392] ✅: Smokey Cat Coffee Roaster (0m)
+[ 74/392] ✅: Slow Butter (0m)
+[ 75/392] ✅: Sailom Sangdad Homey Studio (0m)
+[ 76/392] ✅: Hotel my stays Gotanda (0m)
+[ 77/392] ✅: The Inside House (0m)
+[ 78/392] ✅: Samyan Mitrtown (0m)
+[ 79/392] ✅: Imuchan (0m)
+[ 80/392] 🔗 座標抽出不可: Samchuk Market
+    → https://www.google.com/maps?q=%E3%82%B5%E3%83%BC%E3%83%A0%E3%83%81%E3%83%A5%E3%83%83%E3%82%AF%E7%99%
+[ 81/392] 🔗 座標抽出不可: vela villa
+    → https://www.google.com/maps?q=%E3%83%99%E3%83%A9+%E3%83%B4%E3%82%A3%E3%83%A9+%E3%83%81%E3%83%A3%E3%8
+[ 82/392] ✅: Baan Kang Wat (0m)
+[ 83/392] ✅: Head Land Spa & Massage Asoke (0m)
+[ 84/392] ✅: I wanna Bangkok (0m)
+[ 85/392] ✅: Statue of Samet (0m)
+[ 86/392] ✅: Ban Tha Chang Natural Spring (Pak Chong Spring) (0m)
+[ 87/392] ✅: Chotana Villa (0m)
+[ 88/392] ✅: Rama 9 Grilled Chicken (0m)
+[ 89/392] ✅: P.S.Gemmie English speaking hair salon (0m)
+[ 90/392] ✅: Miffy Café Bangkok (0m)
+[ 91/392] ✅: R HOUSE (0m)
+[ 92/392] ✅: Diora Luxe Runfini (0m)
+[ 93/392] ✅: Baan Pom Phet (0m)
+[ 94/392] ✅: DROP BY DOUGH (0m)
+[ 95/392] ✅: Kwong Kee Roast - 鄺記 (0m)
+[ 96/392] 🔗 座標抽出不可: THE BEER HOUSE 渋谷フクラス店
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592150-0043%2
+[ 97/392] ✅: GRAPH HOTELS (0m)
+[ 98/392] ✅: Ekamai Moo Krata (Thai BBQ) (0m)
+[ 99/392] ✅: Nonna & Son Pattaya (0m)
+[100/392] ✅: Hotoku Ninomiya Shrine (0m)
+[101/392] ✅: gris.BKK (0m)
+[102/392] ✅: Blue Elephant (0m)
+[103/392] ✅: Tha Phae Gate (0m)
+[104/392] ✅: Us Shrine (0m)
+[105/392] ✅: Lake of Kawaguchi (0m)
+[106/392] ❌ 大きくずれ: Aunt Tue's Fried Meat (653m)
+[107/392] 🔗 座標抽出不可: Medici Playhouse Italian Restaurant & Bar
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D55,%2BMedici%2BPlayhouse%
+[108/392] ✅: Kawaguchiko Art Museum　河口湖美術館 (0m)
+[109/392] ✅: Lancaster Hotel Bangkok (0m)
+[110/392] ✅: PB Valley Khao Yai (0m)
+[111/392] ✅: Merkron Market (0m)
+[112/392] ✅: liabduan danneramit night market (0m)
+[113/392] 🔗 座標抽出不可: のどぐろの中俣 築地
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592104-0045%2
+[114/392] ✅: Wat Suthat Thepwararam Ratchaworamahawihan (0m)
+[115/392] ✅: Wat Poo (0m)
+[116/392] ✅: HOMERUN IZAKAYA (0m)
+[117/392] ✅: Luggaw Emsphere (0m)
+[118/392] ✅: allflowers Café, Restaurant & Bar (0m)
+[119/392] ✅: Vanich House (0m)
+[120/392] ✅: HOTEL JAPANESQUE FUKUOKA (0m)
+[121/392] ❌ 大きくずれ: 99 House Studio (19236m)
+[122/392] ⚠ ずれ: Central VIllage (123m)
+[123/392] ✅: Einght Studio (0m)
+[124/392] ✅: Pata Plantation (0m)
+[125/392] ✅: Grand chaoplaya (0m)
+[126/392] ✅: Verano Beach Vila (0m)
+[127/392] ❌ 大きくずれ: Wawa House (2411m)
+[128/392] ✅: Kao sok National Park (0m)
+[129/392] ✅: Chom chui (0m)
+[130/392] ✅: Chulalongkon university (0m)
+[131/392] ✅: Wheel Sky（Asiatique） (0m)
+[132/392] ✅: Ransit university (0m)
+[133/392] ❌ 大きくずれ: COK Cream of The Koff (6360m)
+[134/392] ✅: Areeya X PROUD Rooftop (0m)
+[135/392] ✅: Wat Parknam (0m)
+[136/392] ✅: Icon Siam (0m)
+[137/392] ✅: Neilson Hays Library (0m)
+[138/392] 🔗 座標抽出不可: Soul Salt Paint Bar
+    → https://maps.app.goo.gl/xxx
+[139/392] ✅: Kaembum Fresh Coffee Branch 2 By Nun (0m)
+[140/392] ❌ 大きくずれ: Ternajachob Cozy Cafe (2925m)
+[141/392] ✅: Toscana Valley (0m)
+[142/392] ❌ 大きくずれ: Channel 3 (563m)
+[143/392] ❌ 大きくずれ: Hario Cafe (1086m)
+[144/392] ✅: Loft Bangkok Hotel (13m)
+[145/392] ⚠ ずれ: D-Sports Stadium (454m)
+[146/392] ❌ 大きくずれ: Hotel Wizpark Ratchada (733m)
+[147/392] ✅: Rabiang Zabb (0m)
+[148/392] ✅: Wakato Bridge (0m)
+[149/392] ✅: Taya Hotel Bangkok (0m)
+[150/392] ✅: Fujinosuke Oshino Hakkai Store 富士之祐 忍野八海店 (0m)
+[151/392] ✅: NABUN Thai Restaurant (0m)
+[152/392] ✅: Pullman Bangkok G Hotel (0m)
+[153/392] ✅: Hygge Cafe by StepUp Thammasat Rangsit (0m)
+[154/392] ✅: Central world (0m)
+[155/392] ✅: The Sanctuary of Truth (0m)
+[156/392] ✅: Wood Brook (0m)
+[157/392] ✅: EmSphere (0m)
+[158/392] ✅: Mayprapa store, SW1 market branch. (0m)
+[159/392] 🔗 座標抽出不可: TRIBE Table @TRIBE Bangkok
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DTRIBE%2BTable%2B%40TRIBE%
+[160/392] ✅: Ice Cream Samosorn (0m)
+[161/392] ✅: Boonyavej Hospital (0m)
+[162/392] 📍 座標なし: Sea Of Love, Pattaya ซีออฟเลิฟ
+[163/392] ✅: Tints of Blue Residence (0m)
+[164/392] 🔗 座標抽出不可: Matcha edition
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DMatcha%2BEdition,%2B73%2B
+[165/392] ✅: Us Wedding & Event VENUE (0m)
+[166/392] 🔗 座標抽出不可: Pam's grandmother House
+    → https://www.google.com/sorry/index?continue=https://www.google.com/maps/search/13.784997,%2B100.4969
+[167/392] ✅: Boon Sung Iron Bridge (0m)
+[168/392] ✅: St. Tropez (0m)
+[169/392] ✅: Odawara Castle (0m)
+[170/392] ✅: Suizenji Park's Artificial Mount Fuji 水前寺公園 (0m)
+[171/392] ✅: Moon River Silk Dining Restaurant (0m)
+[172/392] ✅: Hotel Manhattan Sukhumvit Bangkok (0m)
+[173/392] ✅: ร้านลูกชิ้นหมูเจ้เกียว (0m)
+[174/392] ✅: Thamsuea Party House (0m)
+[175/392] ✅: B-Story Garden Café & Restaurants (0m)
+[176/392] ✅: Shark fin soup (0m)
+[177/392] ✅: Centa grand Hotel Osaka (0m)
+[178/392] ✅: Kinrin Lake 金鱗湖 (0m)
+[179/392] ✅: Daeng Phochana (0m)
+[180/392] 🔗 座標抽出不可: 和 PEACE ORIENTAL TEAHOUSE
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E5%2592%258C%2BPEACE%2
+[181/392] ✅: ONE HOTEL NAVANAKORN (0m)
+[182/392] ✅: Café Rapport Central Library (0m)
+[183/392] ✅: Itoshima City Futamigaura Parking Lot 糸島市二見ヶ浦駐車場 (0m)
+[184/392] ✅: Yufuin Station 由布院駅 (0m)
+[185/392] ✅: Leenova Hotel (0m)
+[186/392] ✅: Lon Lon Local Diner (0m)
+[187/392] ✅: KROMO Bangkok, Curio Collection by Hilton (0m)
+[188/392] ✅: Sirimahannop (0m)
+[189/392] 🔗 座標抽出不可: ビーフガーデン
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592150-0013%2
+[190/392] ✅: BARTELS Asok - Sourdough Sandwiches, Coffee & Juicery (0m)
+[191/392] ✅: Yanisa MuayThai (0m)
+[192/392] ✅: Banana Leaf (0m)
+[193/392] ✅: ALAND TOKYO (0m)
+[194/392] ✅: Mae Waree's Mango Sticky Rice (0m)
+[195/392] ✅: Sakurai Shrine (0m)
+[196/392] ✅: Miami Hotel (0m)
+[197/392] ✅: May's Photo spot (0m)
+[198/392] ✅: NH Bangkok Asoke (0m)
+[199/392] ✅: Pepina (0m)
+[200/392] ✅: Thonburi Wellbeing Co., Ltd. (0m)
+[201/392] ✅: Meisyuuen (0m)
+[202/392] ✅: Mount Kitahama (0m)
+[203/392] ✅: Wang Rakhrai Park (0m)
+[204/392] ✅: Fukuhaku Deai Bridge 福博であい橋 (0m)
+[205/392] ✅: Wanis Clayhouse (0m)
+[206/392] ✅: Kumano shrine 十二社熊野神社 (0m)
+[207/392] ✅: Puey Ungphakorn Centenary Hall and Park (0m)
+[208/392] 🔗 座標抽出不可: REN - Cafe & Goods - Matcha, Coffee and Dessert
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DREN%2B-%2BCafe%2B%2526%2B
+[209/392] 🔗 座標抽出不可: リーガロイヤルホテル東京
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592169-8613%2
+[210/392] ✅: CHER SPA (0m)
+[211/392] 🔗 座標抽出不可: The Press Sky Bar
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2582%25B6%2B%25E3%2
+[212/392] ✅: Ri Cafe (0m)
+[213/392] ✅: Oliveto Cafe (0m)
+[214/392] ⚠ ずれ: The Secret Mookrata Sukhumvit 22 (230m)
+[215/392] ✅: Kokura Castle (0m)
+[216/392] ✅: Somphorn (0m)
+[217/392] ✅: Bangkok Planetarium (0m)
+[218/392] 🔗 座標抽出不可: Nakamata 中俣
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592104-0045%2
+[219/392] ✅: AT ISAN (0m)
+[220/392] ✅: Emquartier (0m)
+[221/392] 🔗 座標抽出不可: Hourinji 法輪寺
+    → https://maps.app.goo.gl/Z5gTvQB244ntsdjCA
+[222/392] ✅: Jai Massage by heart Sukhumvit 19 (0m)
+[223/392] 🔗 座標抽出不可: 白山神社 Hakusan Shrine
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592808-0035%2
+[224/392] ✅: Khao Kheow Open Zoo (0m)
+[225/392] ✅: クローバー歯科医院 (0m)
+[226/392] ✅: Ponycanyon Office (0m)
+[227/392] ✅: Institute of Marine Science, Burapha University (0m)
+[228/392] ✅: Chatuchuck Market (0m)
+[229/392] ✅: Public Park (0m)
+[230/392] ✅: HEY Mookrata (0m)
+[231/392] ✅: Hotel Muse Bangkok, Autograph Collection (0m)
+[232/392] ✅: Panee Mango Sticky Rice (0m)
+[233/392] ✅: Baan Langsuan Bangkok (0m)
+[234/392] ⚠ ずれ: Zen Onsen (278m)
+[235/392] ✅: CHUM's Coffee (0m)
+[236/392] ⚠ ずれ: SOSO COFFEE (ECO PARK) (278m)
+[237/392] 🔗 座標抽出不可: Matcha People
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DMATCHA%2BPEOPLE,%2B46/1%2
+[238/392] ✅: Ballad Coffee Bar (0m)
+[239/392] ✅: Hakata Port Tower (0m)
+[240/392] ✅: Fay's photo spot (0m)
+[241/392] ✅: Yamaga Onsen Seiryuso (0m)
+[242/392] ✅: Kuichai Saphanhan (0m)
+[243/392] 🔗 座標抽出不可: CHAGÔ ชาโก้ - EmQuartier
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DCHAG%25C3%2594%2B%25E0%25
+[244/392] ✅: Ooana 酒場大穴 五反田店 (0m)
+[245/392] ✅: ことびあクリニック@Bio House | Cotovia Clinic (0m)
+[246/392] 🔗 座標抽出不可: Alice Brunch Lab
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DAlice%2BBrunch%2BLab%2B(%
+[247/392] ✅: She Sails Cafe & Beach Club (0m)
+[248/392] ✅: Wat Nong Ruea (0m)
+[249/392] ✅: ガラスのピラミッド (0m)
+[250/392] ✅: Samut Prakan Crocodile Farm and Zoo (0m)
+[251/392] ✅: SCR - Song Wat Coffee Roasters (0m)
+[252/392] ✅: Banana state Fasion Hotel (0m)
+[253/392] ✅: Sanaejan Studio (0m)
+[254/392] ✅: Wat That Thong Chon buri (0m)
+[255/392] ✅: Taling Pling Sukhumvit 34 (0m)
+[256/392] ✅: Akiba Drift Trike (0m)
+[257/392] ✅: Trok Rong Moo Noodle (0m)
+[258/392] ✅: Ourlog Coffee Roasters (0m)
+[259/392] ✅: ICE HOUSE by Bangkok Ice Baths (0m)
+[260/392] ✅: 林治 Japanese Dining Experience (0m)
+[261/392] ✅: University of Thai Chamber of Commerce (0m)
+[262/392] ✅: Fragrant seasoning, wrapped in leaves. (0m)
+[263/392] ✅: COF AND COW at NANGLINCHEE (0m)
+[264/392] ✅: はんなりカフェ ド 京都 - HANNARI CAFÉ DE KYOTO (0m)
+[265/392] ✅: Nakaike 中池 (0m)
+[266/392] ✅: Nanzouin 南蔵院 (0m)
+[267/392] ✅: Nishitamagaki Torii 西玉垣鳥居 (0m)
+[268/392] ✅: Pongphat Lee Food Shop (0m)
+[269/392] ✅: MaxValu Hakozakigu-mae Store マックスバリュ筥崎宮前店 (0m)
+[270/392] ✅: Kumamoto Castle (0m)
+[271/392] ✅: Grazi Clinic (0m)
+[272/392] ✅: Bottomless Sukhumvit 33 (0m)
+[273/392] ✅: Bangkok Post Building (0m)
+[274/392] ✅: Vending machine (3m)
+[275/392] ✅: Sudaphochana (0m)
+[276/392] ✅: Emporium (0m)
+[277/392] ✅: Nezha San Tai Zi Shrine (0m)
+[278/392] ✅: So/Bangkok (0m)
+[279/392] ✅: After Yum Pattaya (0m)
+[280/392] ✅: One to Two Coffee (0m)
+[281/392] ✅: The scenery Vintage Farm (0m)
+[282/392] ✅: Glass Chapel, City of Nirvana (0m)
+[283/392] ✅: Sarakurayama Observation Deck (0m)
+[284/392] ✅: Wat Weluwanaram (Bai Khiao) (0m)
+[285/392] 🔗 座標抽出不可: iki haus
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3Diki%2Bhaus,%2B329%2BSukhu
+[286/392] ✅: Piccolo Vicolo Cafe at Ratchathewi branch (0m)
+[287/392] ✅: New Zealand of Thailand: The first location is Ban Tha Rit. (0m)
+[288/392] ✅: Dusit Arun Garden (0m)
+[289/392] 🔗 座標抽出不可: Hey Gelato
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DHey%2BGelato,%2B21%2BPlae
+[290/392] ✅: Tawanchai Fresh Milk (0m)
+[291/392] ✅: Tham Laplae Monastery (0m)
+[292/392] ✅: Fukuoka Prefecture Park Street Bridge 福岡県公園通り橋 (0m)
+[293/392] ✅: Don Quijote Fukuoka Tenjin Main Store ドン・キホーテ 福岡天神本店 (0m)
+[294/392] ✅: Khao Kha Moo Charoen Krung 77/1 (0m)
+[295/392] ✅: Thai Tae Suki (Phaya Thai) (0m)
+[296/392] ✅: Christmas Tree (0m)
+[297/392] ✅: うらしま館 (0m)
+[298/392] ✅: Wat Arun (0m)
+[299/392] ✅: Fuatakee Old Market (0m)
+[300/392] 🔗 座標抽出不可: chum bangkok
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D188%2BChum%2BBangkok%2B26
+[301/392] ✅: Yakiniku King (0m)
+[302/392] ✅: The Promenade (0m)
+[303/392] ✅: Sushi & Shabu-shabu Yuzuan Hakata Chiyo Branch 寿司･しゃぶしゃぶ ゆず庵 博多千代店 (0m)
+[304/392] ✅: Mandarin Hotel Managed by Centrepoint (0m)
+[305/392] ✅: Luxury Treehouse Khaoyai (0m)
+[306/392] ✅: MAHAPHO RIVERVIEW (0m)
+[307/392] ✅: Hia Tai Ki (0m)
+[308/392] ✅: Phuket Old Town (0m)
+[309/392] ✅: NAYHUA CAFE (0m)
+[310/392] ✅: Quicksand Beach Bar & Terrace (0m)
+[311/392] ✅: 泰華聖娘廟 (0m)
+[312/392] ✅: NeoLux Studio (0m)
+[313/392] 🔗 座標抽出不可: summer day cafe
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D321%2B%25E3%2582%25B5%25E
+[314/392] ✅: TAIBAN BKK (0m)
+[315/392] 🔗 座標抽出不可: DawanKimhan Beach scene
+    → https://www.google.com/sorry/index?continue=https://www.google.co.jp/maps/%4013.309259,100.9024027,3
+[316/392] 🔗 座標抽出不可: Wat Pa Lelai, Nonthaburi
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DWFJP%2B2QM%2B%25E3%2583%2
+[317/392] ✅: mL BKK (0m)
+[318/392] ✅: Aka tombo (0m)
+[319/392] ✅: Self. Smoothie (0m)
+[320/392] ✅: When the Wind Blows Back: Khao Yai (0m)
+[321/392] ✅: Mojikou Station (0m)
+[322/392] ✅: Yufuin Shoyuya Honten 湯布院醤油屋本店 (0m)
+[323/392] 🔗 座標抽出不可: 旬工房くら ShunKobo Kura
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592802-0003%2
+[324/392] ✅: DIB Bangkok (0m)
+[325/392] 🔗 座標抽出不可: Tendon Kaneko hansuke 天丼 金子半之助 築地本店
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592104-0045%2
+[326/392] ✅: chago Siam (0m)
+[327/392] ✅: Ralph Poshtel Sukhumvit (0m)
+[328/392] ✅: Khot Yam Cafe, Rattanathibet (0m)
+[329/392] ✅: Thai Wax Museum (0m)
+[330/392] ✅: Colonel Kanit Moo Kata (0m)
+[331/392] ✅: Caper by Dan Bark (0m)
+[332/392] ✅: Cheevit Cheeva SQ1 (0m)
+[333/392] ✅: Baan Le Seafood Kitchen (By Chef Na) (0m)
+[334/392] ✅: GMM Grammy Place Building (0m)
+[335/392] ✅: Khao Soi, Chiang Mai (0m)
+[336/392] ✅: Kitakyushu Municipal Museum of Art (0m)
+[337/392] ✅: Renaissance Bangkok Ratchaprasong Hotel (0m)
+[338/392] ✅: Hongki (0m)
+[339/392] ✅: Holiday Inn Pattaya (0m)
+[340/392] 🔗 座標抽出不可: HATENA
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592542-0083%2
+[341/392] ✅: Sangubashi station (0m)
+[342/392] ✅: Taling Pling Restaurant (0m)
+[343/392] ✅: Blue Coffee At Old Town (0m)
+[344/392] ✅: Toriyuki Spain-saka (0m)
+[345/392] ✅: LIB STORY Thai BBQ & Local Food (0m)
+[346/392] ✅: Gu rong bao Aruchizan ban shop songwat (0m)
+[347/392] 🔗 座標抽出不可: MTCH sathon
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DMTCH%2520-%2520Sathon,%25
+[348/392] ❌ 大きくずれ: Baan Suan Sathorn Craft & Cafe (1129m)
+[349/392] ❌ 大きくずれ: Rinlapat's house (47277m)
+[350/392] 🔗 座標抽出不可: 米町公園 Yonemachi Park
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D%25E3%2580%2592802-0002%2
+[351/392] 🔗 座標抽出不可: Bang Mae Mai's 100 Sugar Palm Trees @Turn Loiton
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3D74W4%2BGJ4%2B%25E3%2582%2
+[352/392] ✅: Ooishi Park (0m)
+[353/392] ✅: WOW PHUKET — Chalong (0m)
+[354/392] ✅: Bangkok Art and Culture Centre (0m)
+[355/392] ✅: The Baristro x Ping River (0m)
+[356/392] ✅: Red biridge (0m)
+[357/392] ✅: THREE ICONIC (0m)
+[358/392] ✅: Phra Phuttha Yodfa Bridge (0m)
+[359/392] ✅: Prasat Nakhon Luang (0m)
+[360/392] ✅: Harajuku Thailand (0m)
+[361/392] ✅: Mae Kha Canal (0m)
+[362/392] ✅: Central Rama 9 (0m)
+[363/392] ✅: Centara Q Resort Rayong (0m)
+[364/392] ✅: Wat Prakeaw (0m)
+[365/392] 🔗 座標抽出不可: Waraha cafe
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DWaraha%2BCaf%25C3%25A9,%2
+[366/392] ✅: Assumption University (0m)
+[367/392] ✅: KOPI KUAPA café (โก้ปี้ กั่วป่า) (0m)
+[368/392] ✅: Kurume Gelato (0m)
+[369/392] ✅: Royal Cliff Beach Hotel Pattaya (0m)
+[370/392] ✅: apricot (0m)
+[371/392] 🔗 座標抽出不可: Tudsananpon
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DTudsananpon,%2B496%2B%25E
+[372/392] ✅: Shinobazu Village (0m)
+[373/392] ✅: Kumamon Squere (0m)
+[374/392] ✅: CHARLOTTE DOUGHNUTS Sukhumvit 33 (0m)
+[375/392] ✅: Brown Burgundy (0m)
+[376/392] 📍 座標なし: Yoppa yogurt
+[377/392] ✅: Luka cafe (0m)
+[378/392] ✅: Kee's house (0m)
+[379/392] ✅: Dhurakij Pundit University (0m)
+[380/392] ✅: TOFFEE park (0m)
+[381/392] ✅: Bare Nail Spa - Ekkamai (0m)
+[382/392] 🔗 座標抽出不可: The Quarter Ramkhamhaeng by UHG
+    → https://maps.app.goo.gl/b1A5eSfDmYYCkJiZ8
+[383/392] 🔗 座標抽出不可: PARRIS Atelier
+    → https://www.google.com/sorry/index?continue=https://maps.google.com/%3Fq%3DPARRIS%2BAtelier,%2B364%2
+[384/392] ✅: Coconut Shell Noodle House (0m)
+[385/392] ✅: Café Craft by CHANINTR (0m)
+[386/392] ✅: Meiji Shirine (0m)
+[387/392] ✅: Yufuin Floral Village 湯布院フローラルヴィレッジ (0m)
+[388/392] ✅: Sam Khok Pool Vila (0m)
+[389/392] ✅: Kraft Kaffe (0m)
+[390/392] ✅: PhedPhed Lhay (0m)
+[391/392] ✅: Dear December Cafe (0m)
+[392/392] ✅: Hotel V Bangkok - M Gallery Collection (0m)
+
+結果を保存: /Users/sakura/Desktop/thai-series-map/audit/stage1_results.json
+
+=== 段階1 サマリー ===
+  ⚠ ずれ: 5件
+  ✅ OK: 333件
+  ❌ 大きくずれ: 12件
+  📍 座標なし: 2件
+  🔗 リンク切れ/要確認: 40件

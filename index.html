@@ -12,7 +12,7 @@
   }
 })();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Thai Series Map | タイドラマ・タイGL聖地巡礼マップ | Thai GL Filming Locations</title>
 <meta name="description" content="タイドラマ・タイGLの聖地巡礼マップ。GAP The Series・23.5・The Loyal Pin などのロケ地・撮影場所を地図で探して、Googleマップでそのままナビ。Interactive map of Thai GL series filming & shooting locations in Bangkok and Thailand.">
 <meta name="google-site-verification" content="1fuQ68asnxvuP1ymX2j6tvEN4ZDfxx3NPhASRaCaq-s">
@@ -50,6 +50,8 @@
 <link rel="dns-prefetch" href="https://firestore.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 /* ── デザイントークン ─────────────────────────────
@@ -113,19 +115,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 /* ── 上部コントロールバー ── */
 .top-bar{position:fixed;top:0;left:0;right:0;z-index:50;padding:env(safe-area-inset-top, 10px) 12px 10px;padding-top:max(env(safe-area-inset-top),10px);display:flex;align-items:center;gap:8px;pointer-events:none}
 .top-bar>*{pointer-events:auto}
-.search-box{flex:1;min-width:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-radius:24px;padding:9px 14px;font-size:14px;border:none;box-shadow:var(--shadow);font-family:inherit;outline:none;color:var(--text)}
-.search-box::placeholder{color:#bbb}
+.search-box{flex:1;min-width:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-radius:24px;padding:9px 14px;font-size:16px;border:none;box-shadow:var(--shadow);font-family:inherit;outline:none;color:var(--text)}
+.search-box::placeholder{color:#9CA3AF}
 /* ── 検索サジェスト（候補リスト） ── */
-.search-suggest{position:fixed;top:calc(max(env(safe-area-inset-top),10px) + 48px);left:56px;right:56px;z-index:130;background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.20);max-height:55vh;overflow-y:auto;display:none;overscroll-behavior:contain}
+.search-suggest{position:fixed;top:calc(max(env(safe-area-inset-top),10px) + 54px);left:56px;right:56px;z-index:130;background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.20);max-height:55vh;overflow-y:auto;display:none;overscroll-behavior:contain}
 @media(min-width:768px){.search-suggest{left:58px;right:auto;width:380px}}
-.sug-head{font-size:10px;font-weight:700;color:#bbb;letter-spacing:.08em;padding:8px 12px 3px}
+.sug-head{font-size:11px;font-weight:700;color:#6B7280;letter-spacing:.08em;padding:8px 12px 3px}
 .sug-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 12px;border:none;border-bottom:1px solid #F5F5F5;background:#fff;font-size:13px;font-weight:600;color:#444;cursor:pointer;font-family:inherit}
 .sug-row:last-child{border-bottom:none}
 .sug-row:hover{background:#F8FAFC}
 .sug-ico{flex-shrink:0}
 .sug-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sug-sub{color:#aaa;font-size:11px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;flex-shrink:0}
-.top-btn{width:38px;height:38px;min-width:38px;border-radius:50%;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:none;cursor:pointer;font-size:18px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.top-btn{width:44px;height:44px;min-width:44px;border-radius:50%;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:none;cursor:pointer;font-size:18px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
 .top-btn:active{transform:scale(.9)}
 
 /* ── フィルターバー ── */
@@ -136,26 +138,26 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .filter-drawer-overlay.open{display:block}
 .filter-drawer-header{padding:20px 18px 14px;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .filter-drawer-title{font-size:16px;font-weight:900}
-.filter-drawer-close{width:30px;height:30px;border-radius:50%;background:#F3F4F6;border:none;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#666}
+.filter-drawer-close{position:relative;width:30px;height:30px;border-radius:50%;background:#F3F4F6;border:none;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#666}
 .filter-drawer-body{flex:1;overflow-y:auto;padding:12px 14px}
 .filter-section{margin-bottom:16px}
-.filter-section-title{font-size:10px;font-weight:700;color:#bbb;letter-spacing:.1em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.filter-section-title{font-size:11px;font-weight:700;color:#6B7280;letter-spacing:.1em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
 /* 分類ボタン：横並び */
 .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}
 .filter-pill{display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:10px;border:1.5px solid #EEE;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;transition:all .15s;background:white;color:#555}
 .filter-pill:hover{background:#F8FAFC;border-color:#ddd}
 .filter-pill.active{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
 /* 入力式・複数選択ドロップダウン（タレント/作品） */
-.ms-search{width:100%;padding:9px 12px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:14px;font-family:inherit;outline:none;background:white;color:var(--text);margin-bottom:6px}
+.ms-search{width:100%;padding:9px 12px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:16px;font-family:inherit;outline:none;background:white;color:var(--text);margin-bottom:6px}
 .ms-search:focus{border-color:var(--ink)}
-.ms-search::placeholder{color:#bbb}
+.ms-search::placeholder{color:#9CA3AF}
 .ms-list{max-height:200px;overflow-y:auto;border:1.5px solid #F1F5F9;border-radius:10px;background:#fff}
 .ms-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 11px;border:none;border-bottom:1px solid #F5F5F5;background:white;font-size:13px;font-weight:600;color:#555;cursor:pointer;font-family:inherit}
 .ms-row:last-child{border-bottom:none}
 .ms-row:hover{background:#F8FAFC}
 .ms-row.on{background:var(--ink-tint);color:var(--text)}
 .ms-check{width:16px;flex-shrink:0;color:var(--ink);font-weight:900}
-.ms-empty{padding:12px;color:#bbb;font-size:13px;text-align:center}
+.ms-empty{padding:12px;color:#6B7280;font-size:13px;text-align:center}
 .ms-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .ms-chip{padding:5px 11px;border-radius:16px;border:none;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 /* CPボタン：コンパクト */
@@ -184,7 +186,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   .filter-drawer-footer{padding-bottom:max(env(safe-area-inset-bottom),12px)}
 }
 /* 上部に常時表示するアクティブフィルター表示 */
-.active-filters{position:fixed;top:calc(max(env(safe-area-inset-top),10px) + 48px);left:0;right:0;z-index:40;padding:6px 12px;display:flex;gap:6px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;pointer-events:none}
+.active-filters{position:fixed;top:calc(max(env(safe-area-inset-top),10px) + 54px);left:0;right:0;z-index:40;padding:6px 12px;display:flex;gap:6px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;pointer-events:none}
 .active-filters::-webkit-scrollbar{display:none}
 .active-filters>*{pointer-events:auto;flex-shrink:0}
 .active-filter-chip{padding:5px 12px;border-radius:20px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,.12);backdrop-filter:blur(8px);border:none;white-space:nowrap}
@@ -194,7 +196,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .cp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:inline-block}
 
 /* ── 現在地ボタン ── */
-.locate-btn{position:fixed;bottom:calc(var(--drawer-h) + 12px);left:14px;z-index:40;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.96);border:none;cursor:pointer;font-size:20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;transition:bottom .3s}
+.locate-btn{position:fixed;bottom:calc(var(--drawer-h) + 12px);left:14px;z-index:40;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.96);border:none;cursor:pointer;font-size:20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;transition:bottom .3s}
 
 /* ── ドロワー（下部スワイプカード） ── */
 :root{--drawer-h:200px;--drawer-peek:64px}
@@ -393,7 +395,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .modal-title{font-size:18px;font-weight:900;margin-bottom:16px}
 .form-group{margin-bottom:12px}
 .form-label{font-size:12px;font-weight:700;color:#555;margin-bottom:4px;display:block}
-.form-input,.form-select{width:100%;padding:9px 12px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border .15s;background:var(--white)}
+.form-input,.form-select{width:100%;padding:9px 12px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:16px;font-family:inherit;outline:none;transition:border .15s;background:var(--white)}
 .form-input:focus,.form-select:focus{border-color:var(--ink)}
 .btn-primary{width:100%;padding:13px;border-radius:12px;font-weight:800;font-size:15px;border:none;cursor:pointer;font-family:inherit;color:white;background:var(--ink);margin-top:6px}
 /* ── 入力式ドロップダウン（コンボボックス） ── */
@@ -463,6 +465,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   .drawer-card{width:auto} /* 横スクロール用の固定幅を解除して縦並びで全幅に */
   .locate-btn{left:314px} /* サイドバーに重ならないよう右へ寄せる */
 }
+/* ── UI改善 2026-12 ── */
+/* ×ボタンは見た目はそのまま、タップできる範囲だけ44px相当に広げる */
+.detail-close::after,.howto-close::after,.filter-drawer-close::after,.login-close::after{content:"";position:absolute;inset:-7px}
+/* スマホはピンチで拡大縮小できるのでズームボタンは隠す。PCは投稿ボタンと重ならない位置へ */
+@media(max-width:767px){.leaflet-control-zoom{display:none}}
+@media(min-width:768px){.leaflet-control-zoom{margin-right:78px!important}}
+/* PC：検索バーとフィルターチップを左のスポット一覧より手前に（一覧は padding-top:96px でこの下から始まる） */
+@media(min-width:768px){.top-bar{z-index:70}.active-filters{z-index:66}}
+/* ピンのまとめ表示（クラスター）をサイトの配色に */
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(45,42,74,.22)}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:var(--ink);color:#fff;font-weight:800;font-family:'Noto Sans JP',sans-serif}
+/* 画面下に数秒だけ出るお知らせ（alertの代わり） */
+.toast{position:fixed;left:50%;bottom:calc(var(--drawer-h,0px) + 24px);transform:translate(-50%,12px);z-index:400;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -488,7 +504,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <circle cx="301" cy="330" r="4" fill="#0891B2"/>
     <circle cx="350" cy="120" r="5" fill="#D6455D"/>
   </svg>
-  <button class="login-close" onclick="closeLoginScreen()">×</button>
+  <button class="login-close" aria-label="閉じる" onclick="closeLoginScreen()">×</button>
   <img class="login-logo" src="icon-192.png" alt="Thai Series Map">
   <div class="login-title">Thai Series Map</div>
   <div class="login-tagline" data-i18n="login_tag">推しの色で、聖地を巡る</div>
@@ -505,8 +521,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
 <!-- 上部コントロールバー -->
 <div class="top-bar" id="top-bar" style="display:none">
-  <input class="search-box" id="search-box" data-i18n-ph="search_ph" placeholder="場所・作品・CPを検索..." oninput="onSearch(this.value)"><button class="top-btn" onclick="openFilterDrawer()" id="filter-btn" title="Filter" style="display:none">🔍</button>
-  <button class="top-btn" id="user-btn" onclick="toggleUserMenu()" title="メニュー">👤</button>
+  <input class="search-box" id="search-box" data-i18n-ph="search_ph" placeholder="場所・作品・CPを検索..." oninput="onSearch(this.value)"><button class="top-btn" onclick="openFilterDrawer()" id="filter-btn" title="Filter" aria-label="Filter" style="display:none">🔍</button>
+  <button class="top-btn" id="user-btn" onclick="toggleUserMenu()" title="メニュー" aria-label="メニュー">👤</button>
 </div>
 
 <!-- 検索サジェスト（候補から選ぶとそのスポットへジャンプ） -->
@@ -524,7 +540,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   <div class="filter-sheet-handle"></div>
   <div class="filter-drawer-header">
     <div class="filter-drawer-title" data-i18n="filter_title">🔍 絞り込み</div>
-    <button class="filter-drawer-close" onclick="closeFilterDrawer()">×</button>
+    <button class="filter-drawer-close" aria-label="閉じる" onclick="closeFilterDrawer()">×</button>
   </div>
   <div class="filter-drawer-body" id="filter-drawer-body"></div>
   <div class="filter-drawer-footer">
@@ -569,10 +585,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <!-- スポット数バッジ -->
 
 <!-- PC: サイドバートグルボタン -->
-<button class="sidebar-toggle open" id="sidebar-toggle" onclick="toggleSidebar()" title="スポット一覧を開閉">›</button>
+<button class="sidebar-toggle open" id="sidebar-toggle" onclick="toggleSidebar()" title="スポット一覧を開閉" aria-label="スポット一覧を開閉">›</button>
 
 <!-- 現在地ボタン -->
-<button class="locate-btn" id="locate-btn" style="display:none" onclick="locateMe()" title="現在地">🧭</button>
+<button class="locate-btn" id="locate-btn" style="display:none" onclick="locateMe()" title="現在地" aria-label="現在地">🧭</button>
 
 <!-- ドロワー -->
 <div class="drawer" id="drawer" style="display:none">
@@ -590,7 +606,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <div class="table-overlay" id="table-overlay" style="display:none">
   <div class="table-head">
     <div class="table-title"><span data-i18n="tb_title">📋 スポット一覧</span> <span id="table-count" style="font-size:12px;color:#999;font-weight:700"></span></div>
-    <button class="filter-drawer-close" onclick="closeTableView()">×</button>
+    <button class="filter-drawer-close" aria-label="閉じる" onclick="closeTableView()">×</button>
   </div>
   <div class="table-tools">
     <input class="ms-search" id="table-q" autocomplete="off" data-i18n-ph="tb_search_ph" placeholder="場所・作品・タレント・住所で絞り込み…" oninput="_tableSearch(this.value)">
@@ -626,7 +642,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <div class="detail-accent" id="detail-accent"></div>
     <div class="detail-handle"></div>
     <div class="detail-body">
-      <button class="detail-close" onclick="closeDetailDirect()">×</button>
+      <button class="detail-close" aria-label="閉じる" onclick="closeDetailDirect()">×</button>
       <div id="detail-tags"></div>
       <div class="detail-name"    id="detail-name"></div>
       <div class="detail-address" id="detail-address"></div>
@@ -756,7 +772,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <div class="howto-overlay" id="howto-overlay" style="display:none" onclick="closeHowto(event)">
   <div class="howto-card" onclick="event.stopPropagation()">
     <div class="howto-header">
-      <button class="howto-close" onclick="document.getElementById('howto-overlay').style.display='none'">×</button>
+      <button class="howto-close" aria-label="閉じる" onclick="document.getElementById('howto-overlay').style.display='none'">×</button>
       <div class="howto-title" data-i18n="h_title">🗾 Googleマイマップへの取り込み方</div>
       <div class="howto-sub" data-i18n="h_sub">フィルターで絞ったスポットをスマホのGoogleマップで見られるようにします</div>
     </div>
@@ -836,7 +852,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <div class="howto-overlay" id="guide-overlay" style="display:none" onclick="closeGuide(event)">
   <div class="howto-card" onclick="event.stopPropagation()">
     <div class="howto-header">
-      <button class="howto-close" onclick="document.getElementById('guide-overlay').style.display='none'">×</button>
+      <button class="howto-close" aria-label="閉じる" onclick="document.getElementById('guide-overlay').style.display='none'">×</button>
       <div class="gd-title" data-i18n="g_title">使い方ガイド</div>
       <div class="gd-sub" data-i18n="g_sub">推しの作品・CPで絞って聖地を巡る。旅先ではGoogleマップでそのまま案内まで。</div>
     </div>
@@ -964,16 +980,26 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <div class="howto-header">
       <div class="howto-title" style="font-family:'Shippori Mincho',serif;font-size:20px" data-i18n="mp_title">🌸 巡礼の記録</div>
       <div class="howto-sub" data-i18n="mp_sub">あなたの聖地巡礼のあゆみ</div>
-      <button class="howto-close" onclick="document.getElementById('mypage-overlay').style.display='none'">×</button>
+      <button class="howto-close" aria-label="閉じる" onclick="document.getElementById('mypage-overlay').style.display='none'">×</button>
     </div>
     <div id="mp-body"></div>
   </div>
 </div>
 
 <!-- 投稿FAB -->
-<button class="fab" id="fab" style="display:none" onclick="openSubmitModal()" title="スポットを投稿">＋</button>
+<button class="fab" id="fab" style="display:none" onclick="openSubmitModal()" title="スポットを投稿" aria-label="スポットを投稿">＋</button>
 
+<script>
+// toast() の代わりに、画面下に数秒だけ出るお知らせ（操作を止めない）
+window.toast=function(msg){
+  let el=document.getElementById('toast');
+  if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(window._toastT);window._toastT=setTimeout(()=>el.classList.remove('show'),2600);
+};
+</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script type="module">
 import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged }
@@ -1349,7 +1375,7 @@ function seriesDramaId(s){return(SERIES_MAP[s]||{}).drama_id||'';}
 
 // ICONSはCAT_MAPから動的生成するが後方互換のためフォールバックも保持
 
-let LOCS=[], APPS=[], map=null, markers={};
+let LOCS=[], APPS=[], map=null, markers={}, pinLayer=null; // pinLayer=ピンを入れる入れ物（クラスター。読めなければ地図そのもの）
 // フィルターは複数選択可能（Set使用）
 let activeTypes=new Set(), activeCps=new Set(), searchQ="", selId=null, currentUser=null;
 // ── 行きたい！／行った！マーク ───────────────────────────────
@@ -1501,7 +1527,7 @@ window.doLogin=async()=>{
       await signInWithRedirect(auth,prov);
     } else {
       console.error(e);
-      alert('ログインに失敗しました: '+e.message);
+      toast('ログインに失敗しました: '+e.message);
     }
   }
 };
@@ -1574,7 +1600,7 @@ function showUI(){
   renderMapOverlayInfo(); // 絞り込み中だけ表示される
   document.getElementById('drawer').style.display=isPC()?'flex':'block';
   document.getElementById('fab').style.display='flex';
-  document.getElementById('filter-btn').style.display='flex';
+  document.getElementById('filter-btn').style.display='none'; // フィルターは上部の「フィルター」チップに一本化
   document.getElementById('locate-btn').style.display='flex';
   if(isPC()){
     document.getElementById('map').classList.add('drawer-open');
@@ -1672,6 +1698,11 @@ function initMap(){
   tileLayer=L.tileLayer(TILES.osm.url,{attribution:TILES.osm.attr,maxZoom:19,subdomains:'abc'}).addTo(map);
   // 路線専用のpaneをtile(200)とmarker(600)の間に作っておく。
   // これでGeoJSONのfetch完了タイミングに関係なく、ロケ地ピンの下・地図タイルの上という重なり順が保たれる。
+  // 密集エリアのピンを「12」のようにまとめて表示。ズーム15以上では個別表示
+  pinLayer=(L.markerClusterGroup)
+    ?L.markerClusterGroup({disableClusteringAtZoom:15,maxClusterRadius:45,showCoverageOnHover:false,spiderfyOnMaxZoom:false})
+    :null;
+  if(pinLayer)map.addLayer(pinLayer); else pinLayer=map;
   map.createPane('railPane');
   map.getPane('railPane').style.zIndex = 420;
   L.control.zoom({position:'bottomright'}).addTo(map);
@@ -1722,8 +1753,8 @@ function renderRailToggleBtn(){
   document.getElementById('rail-btn-wrap')?.remove();
   const wrap=document.createElement('div');
   wrap.id='rail-btn-wrap';
-  wrap.style.cssText='position:fixed;bottom:calc(var(--drawer-h) + 100px);right:14px;z-index:45;';
-  wrap.innerHTML=`<button onclick="window._toggleRail()" title="BTS/MRT路線の表示切り替え" style="padding:6px 12px;border-radius:20px;border:none;cursor:pointer;font-size:11px;font-weight:700;font-family:'Noto Sans JP',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);backdrop-filter:blur(8px);background:${railVisible?'rgba(60,60,60,.85)':'rgba(255,255,255,.95)'};color:${railVisible?'#fff':'#555'};">🚇 路線図</button>`;
+  wrap.style.cssText='position:fixed;bottom:calc(var(--drawer-h) + 132px);right:14px;z-index:45;';
+  wrap.innerHTML=`<button onclick="window._toggleRail()" title="BTS/MRT路線の表示切り替え" aria-label="BTS/MRT路線の表示切り替え" style="min-height:44px;padding:6px 14px;border-radius:22px;border:none;cursor:pointer;font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);backdrop-filter:blur(8px);background:${railVisible?'rgba(60,60,60,.85)':'rgba(255,255,255,.95)'};color:${railVisible?'#fff':'#555'};">🚇 路線図</button>`;
   document.body.appendChild(wrap);
 }
 window._toggleRail=function(){
@@ -1738,9 +1769,9 @@ function renderTileBtn(){
   document.getElementById('tile-btn-wrap')?.remove();
   const wrap=document.createElement('div');
   wrap.id='tile-btn-wrap';
-  wrap.style.cssText='position:fixed;bottom:calc(var(--drawer-h) + 58px);right:14px;z-index:45;';
+  wrap.style.cssText='position:fixed;bottom:calc(var(--drawer-h) + 80px);right:14px;z-index:45;';
   const tl=TILES[currentTileKey];
-  wrap.innerHTML=`<button onclick="window._cycleTile()" title="地図の種類を切り替え" style="padding:6px 12px;border-radius:20px;border:none;cursor:pointer;font-size:11px;font-weight:700;font-family:'Noto Sans JP',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);background:rgba(255,255,255,.95);color:#555;backdrop-filter:blur(8px);">🗺 ${tl.labelKey?t(tl.labelKey):'OSM'}</button>`;
+  wrap.innerHTML=`<button onclick="window._cycleTile()" title="地図の種類を切り替え" aria-label="地図の種類を切り替え" style="min-height:44px;padding:6px 14px;border-radius:22px;border:none;cursor:pointer;font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);background:rgba(255,255,255,.95);color:#555;backdrop-filter:blur(8px);">🗺 ${tl.labelKey?t(tl.labelKey):'OSM'}</button>`;
   document.body.appendChild(wrap);
 }
 window._cycleTile=function(){
@@ -1780,7 +1811,7 @@ function renderMarkers(){
   LOCS.forEach(loc=>{
     if(!loc.lat||!loc.lng)return;
     let m=markers[loc.id];
-    if(!filteredIds.has(loc.id)){ if(m&&map.hasLayer(m))map.removeLayer(m); return; }
+    if(!filteredIds.has(loc.id)){ if(m&&pinLayer.hasLayer(m))pinLayer.removeLayer(m); return; }
     const apps=locApps(loc.id);
     const cfg=isRecSpot(loc)?REC_CFG:primaryCfg(loc.id);
     const n=new Set(apps.map(a=>a.series||REC_TAG)).size;
@@ -1790,10 +1821,10 @@ function renderMarkers(){
     if(!m){
       m=L.marker([loc.lat,loc.lng],{icon:buildPinIcon(loc,cfg,n,isSel)});
       m.on('click',e=>{L.DomEvent.stopPropagation(e);window._sel(loc.id,true);});
-      m._k=key; markers[loc.id]=m; m.addTo(map);
+      m._k=key; markers[loc.id]=m; pinLayer.addLayer(m);
     }else{
       if(m._k!==key){m.setIcon(buildPinIcon(loc,cfg,n,isSel));m._k=key;}
-      if(!map.hasLayer(m))m.addTo(map);
+      if(!pinLayer.hasLayer(m))pinLayer.addLayer(m);
     }
   });
 }
@@ -1817,7 +1848,7 @@ function renderFilters(){
 function renderActiveFilterBar(){
   const totalActive=activeTypes.size+activeCps.size;
   const chips=[];
-  const filterIcon=totalActive>0?`<span style="background:#EC4899;color:white;border-radius:50%;width:18px;height:18px;font-size:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:700">${totalActive}</span>`:'🔍';
+  const filterIcon=totalActive>0?`<span style="background:#EC4899;color:white;border-radius:50%;width:18px;height:18px;font-size:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:700">${totalActive}</span>`:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>';
   chips.push(`<button class="filter-open-btn" onclick="openFilterDrawer()">${filterIcon} ${t('filter')}</button>`);
   // CPチップ（優先・上）
   activeCps.forEach(cp=>{
@@ -1945,7 +1976,7 @@ function renderMapOverlayInfo(){
   activeTypes.forEach(tg=>parts.push(`<span>${tg===REC_TAG?recLabel():esc(tg)}</span>`));
   activeMarks.forEach(k=>parts.push(`<span style="color:${MARK_CFG[k].color}">${markLabel(k)}</span>`));
   if(!parts.length){el.style.display='none';el.innerHTML='';return;}
-  parts.push(`<span style="color:#bbb;font-weight:400">${tf('count',{n:getFiltered().length})}</span>`);
+  parts.push(`<span style="color:#6B7280;font-weight:400">${tf('count',{n:getFiltered().length})}</span>`);
   el.style.display='flex';
   el.innerHTML=parts.join('<span style="color:#ddd">|</span>');
 }
@@ -1974,7 +2005,7 @@ function renderDrawer(){
   document.getElementById('drawer-title').textContent=tf('spot_list_n',{n:filtered.length});
   const el=document.getElementById('drawer-list');
   if(!filtered.length){
-    el.innerHTML=`<div style="padding:8px 4px 4px;color:#bbb;font-size:13px">${t('no_spots')}</div>`;
+    el.innerHTML=`<div style="padding:8px 4px 4px;color:#6B7280;font-size:13px">${t('no_spots')}</div>`;
     return;
   }
   el.innerHTML=filtered.map(loc=>{
@@ -2122,7 +2153,10 @@ function fillDetail(loc){
 
   const btn=document.getElementById('detail-map-btn');
   btn.style.background=`linear-gradient(135deg,${cfg.border},${cfg.color})`;
-  btn.onclick=()=>{const u=safeUrl(loc.googleMapsUrl);if(u&&!u.includes('xxx')){window.open(u,'_blank');}else{alert('GoogleマップのURLは準備中です');}};
+  btn.onclick=()=>{const u=safeUrl(loc.googleMapsUrl);
+    // URLが無いスポットも、座標でGoogleマップを開く（どのスポットでもナビまで行ける）
+    const g=(u&&!u.includes('xxx'))?u:(loc.lat&&loc.lng?`https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`:'');
+    if(g)window.open(g,'_blank');else toast(t('gmaps_pending'));};
   document.getElementById('detail-overlay').style.display='block';
   document.getElementById('drawer').style.display='none';
   document.getElementById('drawer').classList.remove('collapsed');
@@ -2158,7 +2192,7 @@ window.shareSpot=async function(){
   if(navigator.share){
     try{await navigator.share({title:loc?loc.name:'Thai Series Map',url});}catch(e){}
   }else{
-    try{await navigator.clipboard.writeText(url);alert(t('link_copied'));}
+    try{await navigator.clipboard.writeText(url);toast(t('link_copied'));}
     catch(e){prompt(t('copy_prompt'),url);}
   }
 };
@@ -2235,10 +2269,10 @@ function renderSpotTable(){
       <td><div class="tname">${catEmoji(loc.category)} ${esc(loc.name)}</div>${loc.address?`<div class="taddr">${esc(loc.address)}</div>`:''}</td>
       <td><div class="tser">${series.map(esc).join('、')||(isRec?recLabel():'—')}</div>${cpKeys.length?`<div class="tcps">${cpKeys.map(k=>esc(whoLabel(k))).join('、')}</div>`:''}</td>
       <td onclick="event.stopPropagation()" style="white-space:nowrap">
-        <button class="tmark-btn w${mk==='want'?' on':''}" onclick="window._tableMark('${enc(loc.id)}','want')" title="行きたい">💖</button><button class="tmark-btn g${mk==='went'?' on':''}" onclick="window._tableMark('${enc(loc.id)}','went')" title="行った">✅</button>
+        <button class="tmark-btn w${mk==='want'?' on':''}" onclick="window._tableMark('${enc(loc.id)}','want')" title="行きたい" aria-label="行きたい">💖</button><button class="tmark-btn g${mk==='went'?' on':''}" onclick="window._tableMark('${enc(loc.id)}','went')" title="行った" aria-label="行った">✅</button>
       </td>
     </tr>`;
-  }).join('')||`<tr><td colspan="3" style="text-align:center;color:#bbb;padding:30px">${t('no_spots')}</td></tr>`;
+  }).join('')||`<tr><td colspan="3" style="text-align:center;color:#6B7280;padding:30px">${t('no_spots')}</td></tr>`;
 }
 
 window.closeDetail=e=>{if(e.target===document.getElementById('detail-overlay'))closeDetailDirect();};
@@ -2399,10 +2433,10 @@ document.addEventListener('click',e=>{
 
 // ── 現在地 ────────────────────────────────────────────────────
 window.locateMe=()=>{
-  if(!navigator.geolocation){alert(t('geo_na'));return;}
+  if(!navigator.geolocation){toast(t('geo_na'));return;}
   navigator.geolocation.getCurrentPosition(pos=>{
     if(map)map.setView([pos.coords.latitude,pos.coords.longitude],14,{animate:true});
-  },()=>alert(t('geo_fail')));
+  },()=>toast(t('geo_fail')));
 };
 
 // ── Submit ────────────────────────────────────────────────────
@@ -2894,7 +2928,7 @@ window.shareMyPageImage=async function(){
 
 window.exportKML=function(){
   const filtered=getFiltered();
-  if(!filtered.length){alert(t('kml_none'));return;}
+  if(!filtered.length){toast(t('kml_none'));return;}
   let fname='thai-series-map';
   if(activeCps.size>0)fname+='-'+[...activeCps].map(whoName).join('_');
   if(activeTypes.size>0)fname+='-'+[...activeTypes].join('_');
