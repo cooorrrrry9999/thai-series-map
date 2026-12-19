@@ -1477,7 +1477,8 @@ function buildLocOrder(){
   LOC_REP=new Map();
   const cnt={};
   APPS.forEach(a=>{if(a.status==='公開'&&a.series)cnt[a.series]=(cnt[a.series]||0)+1;});
-  const grp=a=>seriesDramaId(a.series)?0:(!a.cp&&!a.talent_id)?2:1;
+  // まとまりは作品名で決める（タレント未設定の「プライベート」等をおすすめ側に入れないため）
+  const grp=a=>!a.series?2:seriesDramaId(a.series)?0:/^オススメ/.test(a.series)?2:1;
   // 比べる値（大きいほど先）：ドラマは 見た人数→評価→登録数、それ以外は登録数
   const score=a=>{const m=SERIES_MAP[a.series]||{},c=cnt[a.series]||0;return grp(a)===0?[m.pop||0,m.rate||0,c]:[c,0,0];};
   const cmpScore=(x,y)=>{for(let i=0;i<3;i++){if(x[i]!==y[i])return y[i]-x[i];}return 0;};
