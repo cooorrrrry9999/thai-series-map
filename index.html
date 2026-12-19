@@ -2300,7 +2300,8 @@ window.closeDetailDirect=()=>{
   resetSpotSEO();
   document.getElementById('detail-overlay').style.display='none';
   const dr=document.getElementById('drawer');
-  dr.style.display='block';
+  // PCは縦並びサイドバー（flex）でないと一覧の高さが決まらずスクロールできなくなる。showUI() と同じ指定にする
+  dr.style.display=isPC()?'flex':'block';
   // 詳細を閉じたらドロワーを開いた状態に戻す
   drawerCollapsed=false;
   dr.classList.remove('collapsed');
