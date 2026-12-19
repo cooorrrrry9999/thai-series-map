@@ -1,6 +1,10 @@
 # macOS
 .DS_Store
 
+# iCloud / Finder が作る重複コピー（例：「data 2.json」「index 2.html」）と各種ログ
+* [0-9].*
+*.log
+
 # 広報動画の制作一式（公開リポジトリに載せない）
 promo/
 

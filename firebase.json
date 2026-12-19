@@ -12,6 +12,8 @@
       "promo/**",
       "**/*.rtf",
       "**/*.md",
+      "**/*.log",
+      "**/* [0-9].*",
       "tsmap_backup_*.json",
       "cleanup_backup_*.json",
       "firestore.rules",
