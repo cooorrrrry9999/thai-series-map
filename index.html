@@ -1538,6 +1538,14 @@ function buildLocOrder(){
 }
 const byListOrder=(a,b)=>(LOC_RANK.get(a.id)??1e9)-(LOC_RANK.get(b.id)??1e9);
 const locApps=id=>APPS_BY_LOC.get(id)||[];
+// シーン説明を今の言語で返す。訳（scene_i18n）は訳したときの日本語（src）と今の日本語が同じときだけ使う
+// （admin で日本語を書き換えたら古い訳は出さず、日本語に戻る）
+const sceneText=a=>{
+  const s=(a&&a.scene_desc)||'';
+  if(!s||LANG==='ja')return s;
+  const m=a.scene_i18n;
+  return(m&&(m.src||'').trim()===s.trim()&&m[LANG])||s;
+};
 const primaryCfg=id=>{const a=locApps(id)[0];return a&&a.cp?whoCfg(whoKey(a)):FB;};
 
 // CP↔タグの対応を動的に取得
@@ -1577,7 +1585,8 @@ function getFiltered(){
         (loc.address||'').toLowerCase().includes(q)||
         (loc.category||'').toLowerCase().includes(q)||
         catLabel(loc.category).toLowerCase().includes(q)||
-        apps.some(a=>(a.series||'').toLowerCase().includes(q)||(a.cp||'').toLowerCase().includes(q)||(a.scene_desc||'').toLowerCase().includes(q));
+        apps.some(a=>(a.series||'').toLowerCase().includes(q)||(a.cp||'').toLowerCase().includes(q)||(a.scene_desc||'').toLowerCase().includes(q)||
+          ['en','zh','th'].some(l=>(a.scene_i18n?.[l]||'').toLowerCase().includes(q)));
       if(!hit)return false;
     }
     return true;
@@ -2084,7 +2093,7 @@ function renderDrawer(){
       <div class="drawer-card-icon" style="display:flex;justify-content:space-between;align-items:center">${catEmoji(loc.category)}${mk?`<span style="font-size:15px">${mk==='want'?'💖':'✅'}</span>`:''}</div>
       <span class="drawer-card-series" style="background:${cfg.light};color:${cfg.color};border-color:${cfg.border}">${(a0&&a0.series)?esc(a0.series):(isRec?recLabel():'')}</span>
       <div class="drawer-card-name">${esc(loc.name)}</div>
-      <div class="drawer-card-desc">${esc(a0?.scene_desc||loc.memo||'')}</div>
+      <div class="drawer-card-desc">${esc(sceneText(a0)||loc.memo||'')}</div>
       ${worksN>1?`<div class="drawer-card-multi">${tf('n_works',{n:worksN})}</div>`:''}
     </div>`;
   }).join('');
@@ -2204,7 +2213,7 @@ function fillDetail(loc){
       const people=[...new Set(g.items.filter(x=>x.cp).map(x=>whoKey(x)))];
       const peopleHtml=people.map(k=>{const c=whoCfg(k);return`<span style="color:${c.color};opacity:.85;white-space:nowrap">${c.emoji||'💗'} ${esc(whoLabel(k))}</span>`;}).join('');
       // シーン説明（重複除去）
-      const scenes=[...new Set(g.items.map(x=>x.scene_desc).filter(Boolean))];
+      const scenes=[...new Set(g.items.map(sceneText).filter(Boolean))];
       const scenesHtml=scenes.map(s=>`<div class="appearance-scene">${esc(s)}</div>`).join('');
       // SNSリンク（同じURLは1つだけ）
       const seen=new Set();
