@@ -485,6 +485,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .ob-sub-btn{flex:1;border:1.5px solid var(--line);background:var(--white);color:var(--ink)}
 .ob-skip{margin-top:16px;border:none;background:var(--ink);color:#fff}
 .ob-wide:hover,.ob-sub-btn:hover{background:var(--ink-tint)}
+/* 国・地域のチップとメニュー */
+.filter-open-btn.region-on{background:var(--ink);color:#fff}
+.region-menu{position:fixed;z-index:120;min-width:200px;background:var(--white);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.2);padding:6px}
+.region-item{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0 12px;border:none;border-radius:10px;background:none;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.region-item:hover,.region-item:focus-visible{background:var(--ink-tint)}
+.region-item[aria-checked="true"]{background:var(--ink-tint)}
+.region-item[aria-checked="true"] .region-n::before{content:"✓  ";color:var(--ink)}
+.region-n{font-size:12px;font-weight:700;color:var(--text-sub)}
 /* 画面下に数秒だけ出るお知らせ（alertの代わり） */
 .toast{position:fixed;left:50%;bottom:calc(var(--drawer-h,0px) + 24px);transform:translate(-50%,12px);z-index:400;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -540,6 +548,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <!-- フィルターバー -->
 <!-- アクティブフィルター表示バー（常時表示） -->
 <div class="active-filters" id="active-filters" style="display:none"></div>
+<!-- 国・地域メニュー（チップ列は横スクロールで切れるため、外に置いてチップの下へ位置を合わせる） -->
+<div class="region-menu" id="region-menu" role="menu" style="display:none"></div>
 
 <!-- 左サイドフィルタードロワーオーバーレイ -->
 <div class="filter-drawer-overlay" id="filter-overlay" onclick="closeFilterDrawer()"></div>
@@ -1293,7 +1303,14 @@ ob_other:['ほかにも','Also on the map','其他','นอกจากนี้
 ob_talent:['👤 タレントから探す','👤 Find by actor','👤 從演員尋找','👤 ค้นหาจากนักแสดง'],
 ob_rec:['⭐ オススメスポット','⭐ Recommended','⭐ 推薦地點','⭐ สถานที่แนะนำ'],
 ob_skip:['スキップして地図を見る','Skip and explore the map','略過，直接看地圖','ข้ามไปดูแผนที่'],
-ob_close:['閉じる','Close','關閉','ปิด']
+ob_close:['閉じる','Close','關閉','ปิด'],
+// 国・地域
+rg_aria:['地域で絞り込む','Filter by region','依地區篩選','กรองตามภูมิภาค'],
+rg_all:['🌏 すべての地域','🌏 All regions','🌏 所有地區','🌏 ทุกภูมิภาค'],
+rg_all_item:['🌏 すべて','🌏 All','🌏 全部','🌏 ทั้งหมด'],
+rg_TH:['🇹🇭 タイ','🇹🇭 Thailand','🇹🇭 泰國','🇹🇭 ไทย'],
+rg_JP:['🇯🇵 日本','🇯🇵 Japan','🇯🇵 日本','🇯🇵 ญี่ปุ่น'],
+rg_OTHER:['🌐 その他','🌐 Other','🌐 其他','🌐 อื่น ๆ']
 };
 // data-i18n / data-i18n-html / data-i18n-ph 属性を持つ静的要素へ現在言語を反映
 function applyStaticI18n(){
@@ -1562,10 +1579,20 @@ function getVisibleTags(){
   return [...cpTags].sort();
 }
 
+// ── 国・地域 ─────────────────────────────────────────────────────
+// 緯度・経度から自動で判定（admin での入力は不要）。新しい国が増えたら REGIONS に1行足す
+const REGIONS=[
+  {id:'TH',inside:(la,ln)=>la>5.5&&la<20.5&&ln>97.3&&ln<105.7},
+  {id:'JP',inside:(la,ln)=>la>24&&la<46&&ln>122.9&&ln<146},
+];
+const regionOf=loc=>{const la=+loc.lat,ln=+loc.lng;const r=REGIONS.find(r=>r.inside(la,ln));return r?r.id:'OTHER';};
+let activeRegion=''; // ''=すべて。開き直すと「すべて」に戻る（記録しない）
+
 function getFiltered(){
   const recActive=activeTypes.has(REC_TAG);
   const realTypes=new Set([...activeTypes].filter(t=>t!==REC_TAG));
   return LOCS.filter(loc=>{
+    if(activeRegion&&regionOf(loc)!==activeRegion)return false;
     const apps=locApps(loc.id);
     const isRec=isRecSpot(loc); // 作品・タレント未設定のおすすめスポット
     // CPフィルター：おすすめスポットはCPに属さないので、CP絞り込み中は隠す
@@ -1927,6 +1954,8 @@ function renderActiveFilterBar(){
   const chips=[];
   const filterIcon=totalActive>0?`<span style="background:#EC4899;color:white;border-radius:50%;width:18px;height:18px;font-size:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:700">${totalActive}</span>`:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>';
   chips.push(`<button class="filter-open-btn" onclick="openFilterDrawer()">${filterIcon} ${t('filter')}</button>`);
+  // 国・地域チップ（いつも表示。選んでいる地域名を出す）
+  chips.push(`<button class="filter-open-btn${activeRegion?' region-on':''}" id="region-chip" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t('rg_aria'))}: ${esc(t(activeRegion?'rg_'+activeRegion:'rg_all'))}" onclick="toggleRegionMenu()">${t(activeRegion?'rg_'+activeRegion:'rg_all')} ▾</button>`);
   // CPチップ（優先・上）
   activeCps.forEach(cp=>{
     const cfg=whoCfg(cp);
@@ -2049,6 +2078,7 @@ function renderMapOverlayInfo(){
   const el=document.getElementById('map-overlay-info');
   if(!el)return;
   const parts=[];
+  if(activeRegion)parts.push(`<span>${t('rg_'+activeRegion)}</span>`);
   activeCps.forEach(cp=>{const cfg=whoCfg(cp);parts.push(`<span class="cp-dot" style="background:${cfg.color}"></span><span>${cfg.emoji||'💗'} ${esc(whoLabel(cp))}</span>`);});
   activeTypes.forEach(tg=>parts.push(`<span>${tg===REC_TAG?recLabel():esc(tg)}</span>`));
   activeMarks.forEach(k=>parts.push(`<span style="color:${MARK_CFG[k].color}">${markLabel(k)}</span>`));
@@ -2836,7 +2866,7 @@ window.closePicker=function(){
 // 選んだ条件だけにして、地図をそのピンが全部入る位置へ動かす
 function pickerApply(type){
   closePicker();
-  activeTypes.clear(); activeCps.clear(); activeTypes.add(type);
+  activeTypes.clear(); activeCps.clear(); activeRegion=''; activeTypes.add(type);
   applyFilterChange();
   fitToFiltered();
 }
@@ -2862,6 +2892,49 @@ document.addEventListener('keydown',e=>{
   const i=f.indexOf(document.activeElement);
   if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}
   else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
+});
+// ── 国・地域メニュー ───────────────────────────────────────────
+window.toggleRegionMenu=function(){
+  const menu=document.getElementById('region-menu');
+  if(menu.style.display!=='none'){closeRegionMenu(true);return;}
+  const cnt={};LOCS.forEach(l=>{const r=regionOf(l);cnt[r]=(cnt[r]||0)+1;});
+  const ids=['',...REGIONS.map(r=>r.id),'OTHER'].filter(id=>id===''||cnt[id]);
+  menu.innerHTML=ids.map(id=>`<button type="button" class="region-item" role="menuitemradio" aria-checked="${id===activeRegion}" onclick="pickRegion('${id}')">${t(id?'rg_'+id:'rg_all_item')}<span class="region-n">${id?cnt[id]:LOCS.length}</span></button>`).join('');
+  const chip=document.getElementById('region-chip'),rc=chip.getBoundingClientRect();
+  menu.style.left=Math.max(8,Math.min(rc.left,window.innerWidth-216))+'px';
+  menu.style.top=(rc.bottom+6)+'px';
+  menu.style.display='block';
+  chip.setAttribute('aria-expanded','true');
+  (menu.querySelector('[aria-checked="true"]')||menu.querySelector('.region-item')).focus();
+};
+function closeRegionMenu(focusChip){
+  const menu=document.getElementById('region-menu');
+  if(!menu||menu.style.display==='none')return;
+  menu.style.display='none';
+  const chip=document.getElementById('region-chip');
+  if(chip){chip.setAttribute('aria-expanded','false');if(focusChip)chip.focus();}
+}
+// 選んだ地域で絞り込み、地図もその地域のピンが入る位置へ動かす（「すべて」は地図を動かさない）
+window.pickRegion=function(id){
+  closeRegionMenu(false);
+  activeRegion=id;
+  applyFilterChange();
+  if(id)fitToFiltered();
+  const chip=document.getElementById('region-chip');if(chip)chip.focus();
+};
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('region-menu');
+  if(menu&&menu.style.display!=='none'&&!menu.contains(e.target)&&e.target.id!=='region-chip')closeRegionMenu(false);
+});
+document.addEventListener('keydown',e=>{
+  const menu=document.getElementById('region-menu');
+  if(!menu||menu.style.display==='none')return;
+  if(e.key==='Escape'){e.preventDefault();closeRegionMenu(true);return;}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    const items=[...menu.querySelectorAll('.region-item')],i=items.indexOf(document.activeElement);
+    items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();
+  }
 });
 // 初めて来た人にだけ出す（共有リンク #spot= / ?spot= から来た人には出さない）
 function maybeShowPicker(){
