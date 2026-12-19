@@ -471,7 +471,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 @media(min-width:768px){.leaflet-control-zoom{margin-right:78px!important}}
 /* PC：検索バーとフィルターチップを左のスポット一覧より手前に（一覧は padding-top:96px でこの下から始まる） */
 @media(min-width:768px){.top-bar{z-index:70}.active-filters{z-index:66}}
-/* ピンのまとめ表示（クラスター）をサイトの配色に */
+/* 初回の「作品から選ぶ」シート：ボタンはすべて高さ44px以上 */
+.ob-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 20px 4px}
+.ob-work{min-height:56px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.ob-work:hover,.ob-work:focus-visible{background:var(--ink-tint);border-color:var(--line-strong)}
+.ob-work-name{font-size:13px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ob-work-n{font-size:11px;font-weight:700;color:var(--text-sub)}
+.ob-body{padding:4px 20px 0}
+.ob-wide,.ob-sub-btn,.ob-skip{min-height:44px;width:100%;border-radius:12px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ob-wide{margin-top:4px;border:1.5px dashed var(--line-strong);background:var(--white);color:var(--ink)}
+.ob-other{margin:16px 0 8px;font-size:11px;font-weight:700;color:var(--text-sub);letter-spacing:.06em}
+.ob-row{display:flex;gap:8px}
+.ob-sub-btn{flex:1;border:1.5px solid var(--line);background:var(--white);color:var(--ink)}
+.ob-skip{margin-top:16px;border:none;background:var(--ink);color:#fff}
+.ob-wide:hover,.ob-sub-btn:hover{background:var(--ink-tint)}
 /* 画面下に数秒だけ出るお知らせ（alertの代わり） */
 .toast{position:fixed;left:50%;bottom:calc(var(--drawer-h,0px) + 24px);transform:translate(-50%,12px);z-index:400;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -561,6 +574,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   <div class="user-menu-divider"></div>
   <a href="admin.html" class="user-menu-item" id="admin-menu-item" style="display:none" data-i18n="menu_admin">⚙ 管理者画面</a>
   <a href="https://thai-gl-works-2c835.web.app/" target="_blank" class="user-menu-item">🌺 Thai GL Works</a>
+  <button class="user-menu-item" onclick="toggleUserMenuClose();openPicker()" style="border:none;background:none;width:100%;text-align:left;font-family:inherit;color:var(--ink)" data-i18n="menu_pick">🎬 作品から選ぶ</button>
   <button class="user-menu-item" onclick="toggleUserMenuClose();openGuideModal()" style="border:none;background:none;width:100%;text-align:left;font-family:inherit;color:#9D174D" data-i18n="menu_guide">📖 使い方ガイド</button>
   <button class="user-menu-item" onclick="openSubmitModal()" style="border:none;background:none;width:100%;text-align:left;font-family:inherit" data-i18n="menu_submit">📍 スポットを投稿</button>
   <button class="user-menu-item" onclick="toggleUserMenuClose();openTableView()" style="border:none;background:none;width:100%;text-align:left;font-family:inherit" data-i18n="menu_table">📋 スポット一覧（表）</button>
@@ -765,6 +779,26 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 </div>
 
 <!-- ハウツーモーダル -->
+<!-- 初回の「作品から選ぶ」シート（中身は openPicker() で data.json から組み立てる） -->
+<div class="howto-overlay" id="picker-overlay" style="display:none" onclick="if(event.target===this)closePicker()">
+  <div class="howto-card" role="dialog" aria-modal="true" aria-labelledby="picker-title" onclick="event.stopPropagation()">
+    <div class="howto-header">
+      <button class="howto-close" id="picker-close" data-i18n-aria="ob_close" aria-label="閉じる" onclick="closePicker()">×</button>
+      <div class="howto-title" id="picker-title" data-i18n="ob_title">🎬 どの作品のロケ地を探しますか？</div>
+      <div class="howto-sub" data-i18n="ob_sub">人気のドラマから選ぶと、そのロケ地だけを地図に表示します</div>
+    </div>
+    <div class="ob-grid" id="picker-grid"></div>
+    <div class="ob-body">
+      <button type="button" class="ob-wide" onclick="pickerOpenFilter()" data-i18n="ob_more">🔍 ほかの作品も探す</button>
+      <div class="ob-other" data-i18n="ob_other">ほかにも</div>
+      <div class="ob-row">
+        <button type="button" class="ob-sub-btn" onclick="pickerOpenFilter()" data-i18n="ob_talent">👤 タレントから探す</button>
+        <button type="button" class="ob-sub-btn" id="picker-rec" onclick="pickerRec()"></button>
+      </div>
+      <button type="button" class="ob-skip" onclick="closePicker()" data-i18n="ob_skip">スキップして地図を見る</button>
+    </div>
+  </div>
+</div>
 <div class="howto-overlay" id="howto-overlay" style="display:none" onclick="closeHowto(event)">
   <div class="howto-card" onclick="event.stopPropagation()">
     <div class="howto-header">
@@ -1248,7 +1282,18 @@ g_h8:['アプリのように使う','Use it like an app','像 App 一樣使用',
 g_p8:['ブラウザのメニューから<b>「ホーム画面に追加」</b>を選ぶと、アプリのアイコンが追加され、毎回ブラウザを開かずにサッと起動できます。','Choose <b>“Add to Home Screen”</b> in your browser menu to get an app icon for one-tap access.','在瀏覽器選單選<b>「加入主畫面」</b>，就會新增 App 圖示，之後不用開瀏覽器也能快速啟動。','เลือก<b>“เพิ่มลงหน้าจอโฮม”</b>ในเมนูเบราว์เซอร์ จะได้ไอคอนแอปเปิดใช้ได้ทันที'],
 g_pwa_i:['<b>iPhone</b>：共有ボタン →「ホーム画面に追加」','<b>iPhone</b>: Share button → “Add to Home Screen”','<b>iPhone</b>：分享按鈕 →「加入主畫面」','<b>iPhone</b>: ปุ่มแชร์ → “เพิ่มลงหน้าจอโฮม”'],
 g_pwa_a:['<b>Android</b>：メニュー（︙）→「ホーム画面に追加」','<b>Android</b>: Menu (⋮) → “Add to Home Screen”','<b>Android</b>：選單（⋮）→「加入主畫面」','<b>Android</b>: เมนู (⋮) → “เพิ่มลงหน้าจอโฮม”'],
-g_close:['ガイドを閉じて地図を見る','Close and explore the map','關閉指南看地圖','ปิดคู่มือไปดูแผนที่']
+g_close:['ガイドを閉じて地図を見る','Close and explore the map','關閉指南看地圖','ปิดคู่มือไปดูแผนที่'],
+// 初回の「作品から選ぶ」シート
+menu_pick:['🎬 作品から選ぶ','🎬 Pick a series','🎬 從作品選擇','🎬 เลือกจากซีรีส์'],
+ob_title:['🎬 どの作品のロケ地を探しますか？','🎬 Which series are you looking for?','🎬 想找哪部作品的取景地？','🎬 อยากตามรอยซีรีส์เรื่องไหน?'],
+ob_sub:['人気のドラマから選ぶと、そのロケ地だけを地図に表示します','Pick a popular drama to see only its filming locations on the map','從熱門劇選擇，地圖只會顯示該劇的取景地','เลือกซีรีส์ยอดนิยม แผนที่จะแสดงเฉพาะสถานที่ถ่ายทำของเรื่องนั้น'],
+ob_n:['{n}か所','📍 {n}','{n} 處','{n} แห่ง'],
+ob_more:['🔍 ほかの作品も探す','🔍 Find other series','🔍 尋找其他作品','🔍 ค้นหาซีรีส์อื่น'],
+ob_other:['ほかにも','Also on the map','其他','นอกจากนี้'],
+ob_talent:['👤 タレントから探す','👤 Find by actor','👤 從演員尋找','👤 ค้นหาจากนักแสดง'],
+ob_rec:['⭐ オススメスポット','⭐ Recommended','⭐ 推薦地點','⭐ สถานที่แนะนำ'],
+ob_skip:['スキップして地図を見る','Skip and explore the map','略過，直接看地圖','ข้ามไปดูแผนที่'],
+ob_close:['閉じる','Close','關閉','ปิด']
 };
 // data-i18n / data-i18n-html / data-i18n-ph 属性を持つ静的要素へ現在言語を反映
 function applyStaticI18n(){
@@ -1256,6 +1301,8 @@ function applyStaticI18n(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml);});
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAria));});
+  if(document.getElementById('picker-overlay')?.style.display==='flex')renderPicker();
 }
 function updateLangChips(){document.querySelectorAll('.lang-chip').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));}
 window.setLang=function(l){
@@ -1591,6 +1638,7 @@ onAuthStateChanged(auth,user=>{
   await loadAll();
   showUI();
   handleDeepLink();
+  maybeShowPicker();
 })();
 
 // #spot=<id> 付きURLで開いたら、そのスポットの詳細を直接表示（SNS共有用）
@@ -2029,7 +2077,8 @@ function renderDrawer(){
     return;
   }
   el.innerHTML=filtered.slice().sort(byListOrder).map(loc=>{
-    const apps=locApps(loc.id),a0=LOC_REP.get(loc.id)||apps[0],isRec=isRecSpot(loc),cfg=isRec?REC_CFG:(a0&&a0.cp?whoCfg(whoKey(a0)):FB),isSel=loc.id===selId,worksN=new Set(apps.map(a=>a.series||REC_TAG)).size;
+    // 作品で絞り込み中は、選んだ作品の紐付けをカードに出す（それ以外はいちばん人気のドラマ）
+    const apps=locApps(loc.id),a0=(activeTypes.size&&apps.find(a=>activeTypes.has(a.series)))||LOC_REP.get(loc.id)||apps[0],isRec=isRecSpot(loc),cfg=isRec?REC_CFG:(a0&&a0.cp?whoCfg(whoKey(a0)):FB),isSel=loc.id===selId,worksN=new Set(apps.map(a=>a.series||REC_TAG)).size;
     const mk=MARKS[loc.id];
     return`<div class="drawer-card${isSel?' selected':''}" style="${isSel?`border-color:${cfg.color};box-shadow:0 2px 12px ${cfg.border};`:''}" onclick="window._sel('${enc(loc.id)}')">
       <div class="drawer-card-icon" style="display:flex;justify-content:space-between;align-items:center">${catEmoji(loc.category)}${mk?`<span style="font-size:15px">${mk==='want'?'💖':'✅'}</span>`:''}</div>
@@ -2742,6 +2791,76 @@ window.closeGuide=function(e){
   if(e.target===document.getElementById('guide-overlay'))
     document.getElementById('guide-overlay').style.display='none';
 };
+
+// ── 初回の「作品から選ぶ」シート ─────────────────────────────────
+// 人気（GL Worksの見た人数→評価→スポット数）の上位ドラマを data.json から数えて並べる。手で書かない
+const CPICK='tsmap_picker_seen_v1'; // 一度閉じたら次から自動では出さない
+let _pickerReturnFocus=null;
+function topDramas(n){
+  const spots={};
+  APPS_BY_LOC.forEach((apps,locId)=>apps.forEach(a=>{
+    if(a.series&&seriesDramaId(a.series))(spots[a.series]=spots[a.series]||new Set()).add(locId);
+  }));
+  return Object.keys(spots).map(s=>{const m=SERIES_MAP[s]||{};return{s,n:spots[s].size,pop:m.pop||0,rate:m.rate||0};})
+    .sort((x,y)=>(y.pop-x.pop)||(y.rate-x.rate)||(y.n-x.n)||x.s.localeCompare(y.s)).slice(0,n);
+}
+function renderPicker(){
+  document.getElementById('picker-grid').innerHTML=topDramas(8).map(w=>
+    `<button type="button" class="ob-work" onclick="pickerSeries('${enc(w.s)}')"><span class="ob-work-name">${esc(w.s)}</span><span class="ob-work-n">${tf('ob_n',{n:w.n})}</span></button>`).join('');
+  const recN=LOCS.filter(isRecSpot).length;
+  document.getElementById('picker-rec').textContent=`${t('ob_rec')} ${tf('ob_n',{n:recN})}`;
+}
+window.openPicker=function(){
+  _pickerReturnFocus=document.activeElement;
+  renderPicker();
+  document.getElementById('picker-overlay').style.display='flex';
+  const first=document.querySelector('#picker-grid .ob-work');
+  if(first)first.focus();
+};
+window.closePicker=function(){
+  const ov=document.getElementById('picker-overlay');
+  if(ov.style.display==='none')return;
+  ov.style.display='none';
+  try{localStorage.setItem(CPICK,'1');}catch(e){}
+  if(_pickerReturnFocus&&_pickerReturnFocus.focus)_pickerReturnFocus.focus();
+};
+// 選んだ条件だけにして、地図をそのピンが全部入る位置へ動かす
+function pickerApply(type){
+  closePicker();
+  activeTypes.clear(); activeCps.clear(); activeTypes.add(type);
+  applyFilterChange();
+  fitToFiltered();
+}
+window.pickerSeries=s=>pickerApply(decodeURIComponent(s));
+window.pickerRec=()=>pickerApply(REC_TAG);
+window.pickerOpenFilter=()=>{closePicker();openFilterDrawer();};
+function fitToFiltered(){
+  if(!map)return;
+  const pts=getFiltered().filter(l=>l.lat&&l.lng).map(l=>[l.lat,l.lng]);
+  if(!pts.length)return;
+  if(pts.length===1){map.setView(pts[0],15);return;}
+  // 上は検索バー、スマホは下のスポット一覧に隠れない余白をとる
+  const bottom=isPC()?40:(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--drawer-h'))||0)+20;
+  map.fitBounds(pts,{paddingTopLeft:[30,110],paddingBottomRight:[30,bottom],maxZoom:15});
+}
+// Escで閉じる・Tabはシートの中だけを回る（キーボード操作）
+document.addEventListener('keydown',e=>{
+  const ov=document.getElementById('picker-overlay');
+  if(!ov||ov.style.display==='none')return;
+  if(e.key==='Escape'){closePicker();return;}
+  if(e.key!=='Tab')return;
+  const f=[...ov.querySelectorAll('button')];
+  const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}
+  else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
+});
+// 初めて来た人にだけ出す（共有リンク #spot= / ?spot= から来た人には出さない）
+function maybeShowPicker(){
+  let seen=false;
+  try{seen=!!localStorage.getItem(CPICK);}catch(e){}
+  const fromLink=new URLSearchParams(location.hash.slice(1)).has('spot')||new URLSearchParams(location.search).has('spot');
+  if(!seen&&!fromLink&&LOCS.length)openPicker();
+}
 
 // ── マイページ（巡礼の記録）──────────────────────────────────
 // シリーズ別の訪問集計。全て LOCS/APPS/MARKS から動的算出（スポット追加に自動追従）
