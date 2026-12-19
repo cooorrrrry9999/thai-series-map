@@ -50,8 +50,6 @@
 <link rel="dns-prefetch" href="https://firestore.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 /* ── デザイントークン ─────────────────────────────
@@ -474,8 +472,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 /* PC：検索バーとフィルターチップを左のスポット一覧より手前に（一覧は padding-top:96px でこの下から始まる） */
 @media(min-width:768px){.top-bar{z-index:70}.active-filters{z-index:66}}
 /* ピンのまとめ表示（クラスター）をサイトの配色に */
-.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(45,42,74,.22)}
-.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:var(--ink);color:#fff;font-weight:800;font-family:'Noto Sans JP',sans-serif}
 /* 画面下に数秒だけ出るお知らせ（alertの代わり） */
 .toast{position:fixed;left:50%;bottom:calc(var(--drawer-h,0px) + 24px);transform:translate(-50%,12px);z-index:400;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -999,7 +995,6 @@ window.toast=function(msg){
 };
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script type="module">
 import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged }
@@ -1375,7 +1370,7 @@ function seriesDramaId(s){return(SERIES_MAP[s]||{}).drama_id||'';}
 
 // ICONSはCAT_MAPから動的生成するが後方互換のためフォールバックも保持
 
-let LOCS=[], APPS=[], map=null, markers={}, pinLayer=null; // pinLayer=ピンを入れる入れ物（クラスター。読めなければ地図そのもの）
+let LOCS=[], APPS=[], map=null, markers={}, pinLayer=null; // pinLayer=ピンを入れる入れ物（地図そのもの）
 // フィルターは複数選択可能（Set使用）
 let activeTypes=new Set(), activeCps=new Set(), searchQ="", selId=null, currentUser=null;
 // ── 行きたい！／行った！マーク ───────────────────────────────
@@ -1726,11 +1721,8 @@ function initMap(){
   tileLayer=L.tileLayer(TILES.osm.url,{attribution:TILES.osm.attr,maxZoom:19,subdomains:'abc'}).addTo(map);
   // 路線専用のpaneをtile(200)とmarker(600)の間に作っておく。
   // これでGeoJSONのfetch完了タイミングに関係なく、ロケ地ピンの下・地図タイルの上という重なり順が保たれる。
-  // 引きの画面（タイ全体など）だけピンをまとめる。ズーム12（市内が見える程度）以上は全部のピンを個別表示
-  pinLayer=(L.markerClusterGroup)
-    ?L.markerClusterGroup({disableClusteringAtZoom:12,maxClusterRadius:30,showCoverageOnHover:false,spiderfyOnMaxZoom:false})
-    :null;
-  if(pinLayer)map.addLayer(pinLayer); else pinLayer=map;
+  // ピンはまとめずに、どのズームでも全部を地図に直接表示する（作者の希望：まとめ表示は探しにくい）
+  pinLayer=map;
   map.createPane('railPane');
   map.getPane('railPane').style.zIndex = 420;
   L.control.zoom({position:'bottomright'}).addTo(map);
