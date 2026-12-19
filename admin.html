@@ -1642,10 +1642,22 @@ window.doBackup=async function(){
     downloadJson(data,`tsmap_backup_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.json`);
   }catch(e){alert('⚠ Firestoreから最新データを取得できませんでした: '+e.message);}
 };
+// 公開用 data.json だけに、GL Works の作品データ（dramas）から人気の数字を足す（地図の一覧の並び順に使う）
+//   popularity = 見た人数＋見ている人数、rate_avg = みんなの評価の平均
+//   書き出すときに1回読むだけ（訪問者は読まない）。Firestore には書き込まない。SERIES_M 自体は変えずコピーに足す
+async function withPopularity(seriesM){
+  const pop={};
+  try{
+    const snap=await getDocs(collection(db,'dramas'));
+    snap.docs.forEach(d=>{const x=d.data();pop[d.id]={popularity:(+x.watch_count_watched||0)+(+x.watch_count_watching||0),rate_avg:+x.user_rate_avg||0};});
+  }catch(e){console.warn('dramas の読み込みに失敗（人気の数字なしで書き出します）:',e);return seriesM;}
+  return seriesM.map(s=>(s.drama_id&&pop[s.drama_id])?{...s,...pop[s.drama_id]}:s);
+}
 // 公開用：そのまま index.html の隣に置く data.json を書き出す
 window.doPublish=async function(){
   try{
     const data=await freshExportData();
+    data.series_master=await withPopularity(data.series_master);
     downloadJson(data,'data.json');
     alert('data.json を書き出しました（Firestoreの最新 '+data.locations.length+'件）。\nこのファイルを index.html と同じフォルダに置き換えて、deploy.sh でデプロイすると公開サイトに反映されます。');
   }catch(e){alert('⚠ Firestoreから最新データを取得できませんでした: '+e.message);}

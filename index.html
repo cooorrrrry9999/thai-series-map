@@ -1467,7 +1467,33 @@ function buildAppsIndex(){
     if(a.series)series.add(a.series);
   });
   UNIQ_CPS=[...cps].sort((x,y)=>whoName(x).localeCompare(whoName(y))); UNIQ_SERIES=[...series].sort();
+  buildLocOrder();
 }
+// 一覧の並び順：①ドラマのロケ地（人気の高い作品から）→②来日・Vlog・プライベート（登録数の多い作品から）
+// →③おすすめスポット→④紐付けなし。同じ作品のスポットは続けて並ぶ。
+// LOC_REP はカードに出す代表の紐付け（ドラマのロケ地なら、その中でいちばん人気のドラマ）
+let LOC_RANK=new Map(), LOC_REP=new Map();
+function buildLocOrder(){
+  LOC_REP=new Map();
+  const cnt={};
+  APPS.forEach(a=>{if(a.status==='公開'&&a.series)cnt[a.series]=(cnt[a.series]||0)+1;});
+  const grp=a=>seriesDramaId(a.series)?0:(!a.cp&&!a.talent_id)?2:1;
+  // 比べる値（大きいほど先）：ドラマは 見た人数→評価→登録数、それ以外は登録数
+  const score=a=>{const m=SERIES_MAP[a.series]||{},c=cnt[a.series]||0;return grp(a)===0?[m.pop||0,m.rate||0,c]:[c,0,0];};
+  const cmpScore=(x,y)=>{for(let i=0;i<3;i++){if(x[i]!==y[i])return y[i]-x[i];}return 0;};
+  const keys=LOCS.map((loc,i)=>{
+    const apps=locApps(loc.id);
+    if(!apps.length)return{loc,i,g:3,s:[0,0,0],name:''};
+    const g=Math.min(...apps.map(grp));
+    let rep=null;
+    apps.forEach(a=>{if(grp(a)===g&&(!rep||cmpScore(score(a),score(rep))<0))rep=a;});
+    LOC_REP.set(loc.id,rep);
+    return{loc,i,g,s:score(rep),name:rep.series||''};
+  });
+  keys.sort((x,y)=>(x.g-y.g)||cmpScore(x.s,y.s)||x.name.localeCompare(y.name)||(x.i-y.i));
+  LOC_RANK=new Map(keys.map((k,r)=>[k.loc.id,r]));
+}
+const byListOrder=(a,b)=>(LOC_RANK.get(a.id)??1e9)-(LOC_RANK.get(b.id)??1e9);
 const locApps=id=>APPS_BY_LOC.get(id)||[];
 const primaryCfg=id=>{const a=locApps(id)[0];return a&&a.cp?whoCfg(whoKey(a)):FB;};
 
@@ -1627,7 +1653,8 @@ function updateDrawerVar(){
 // マスタ4種を各MAPに反映（data.json／Firestore 両方の経路で共通利用）
 function applyMasters(sMaster,cpMaster,tMaster,catMaster){
   // series_master（drama_id）
-  (sMaster||[]).forEach(m=>{if(m.name){SERIES_MAP[m.name]={drama_id:m.drama_id||''}}});
+  // popularity / rate_avg は admin.html の書き出し時に GL Works の作品データから入る（無ければ0＝登録数順で並ぶ）
+  (sMaster||[]).forEach(m=>{if(m.name){SERIES_MAP[m.name]={drama_id:m.drama_id||'',pop:+m.popularity||0,rate:+m.rate_avg||0}}});
   // cp_master（CP色）
   (cpMaster||[]).forEach(m=>{if(m.name){CP_MAP[m.name]={color:m.color||'#888',light:(m.color||'#888')+'22',border:(m.color||'#888')+'88',emoji:m.emoji||'💗'}}});
   // talent_master（タレント色・投稿フォーム用）※マーカー色の基準
@@ -1698,9 +1725,9 @@ function initMap(){
   tileLayer=L.tileLayer(TILES.osm.url,{attribution:TILES.osm.attr,maxZoom:19,subdomains:'abc'}).addTo(map);
   // 路線専用のpaneをtile(200)とmarker(600)の間に作っておく。
   // これでGeoJSONのfetch完了タイミングに関係なく、ロケ地ピンの下・地図タイルの上という重なり順が保たれる。
-  // 密集エリアのピンを「12」のようにまとめて表示。ズーム15以上では個別表示
+  // 引きの画面（タイ全体など）だけピンをまとめる。ズーム12（市内が見える程度）以上は全部のピンを個別表示
   pinLayer=(L.markerClusterGroup)
-    ?L.markerClusterGroup({disableClusteringAtZoom:15,maxClusterRadius:45,showCoverageOnHover:false,spiderfyOnMaxZoom:false})
+    ?L.markerClusterGroup({disableClusteringAtZoom:12,maxClusterRadius:30,showCoverageOnHover:false,spiderfyOnMaxZoom:false})
     :null;
   if(pinLayer)map.addLayer(pinLayer); else pinLayer=map;
   map.createPane('railPane');
@@ -2008,8 +2035,8 @@ function renderDrawer(){
     el.innerHTML=`<div style="padding:8px 4px 4px;color:#6B7280;font-size:13px">${t('no_spots')}</div>`;
     return;
   }
-  el.innerHTML=filtered.map(loc=>{
-    const apps=locApps(loc.id),a0=apps[0],isRec=isRecSpot(loc),cfg=isRec?REC_CFG:(a0&&a0.cp?whoCfg(whoKey(a0)):FB),isSel=loc.id===selId,worksN=new Set(apps.map(a=>a.series||REC_TAG)).size;
+  el.innerHTML=filtered.slice().sort(byListOrder).map(loc=>{
+    const apps=locApps(loc.id),a0=LOC_REP.get(loc.id)||apps[0],isRec=isRecSpot(loc),cfg=isRec?REC_CFG:(a0&&a0.cp?whoCfg(whoKey(a0)):FB),isSel=loc.id===selId,worksN=new Set(apps.map(a=>a.series||REC_TAG)).size;
     const mk=MARKS[loc.id];
     return`<div class="drawer-card${isSel?' selected':''}" style="${isSel?`border-color:${cfg.color};box-shadow:0 2px 12px ${cfg.border};`:''}" onclick="window._sel('${enc(loc.id)}')">
       <div class="drawer-card-icon" style="display:flex;justify-content:space-between;align-items:center">${catEmoji(loc.category)}${mk?`<span style="font-size:15px">${mk==='want'?'💖':'✅'}</span>`:''}</div>
